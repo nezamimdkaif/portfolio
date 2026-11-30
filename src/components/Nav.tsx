@@ -33,7 +33,7 @@ export default function Nav() {
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-[transform,background-color] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
         hidden ? "-translate-y-full" : "translate-y-0"
-      } ${solid || open ? "bg-ink-950/75 backdrop-blur-md" : "bg-transparent"}`}
+      } ${solid || open ? "bg-ink-950/85" : "bg-ink-950/60"} backdrop-blur-md`}
     >
       <div className="shell flex h-[var(--nav-h)] items-center justify-between">
         <a href="#top" className="font-serif text-[19px] tracking-tight text-paper">
@@ -41,7 +41,7 @@ export default function Nav() {
         </a>
         <nav className="hidden items-center gap-7 lg:flex" aria-label="Sections">
           {sections.slice(1).map((s) => (
-            <a key={s.id} href={`#${s.id}`} className={`ulink text-[14px] transition-colors ${active === s.id ? "text-paper" : "text-paper/60 hover:text-paper"}`}>
+            <a key={s.id} href={`#${s.id}`} className={`ulink text-[14px] transition-colors ${active === s.id ? "text-paper" : "text-paper/80 hover:text-paper"}`}>
               {s.label}
             </a>
           ))}

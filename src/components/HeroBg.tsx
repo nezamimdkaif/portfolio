@@ -31,6 +31,8 @@ export default function HeroBg() {
             className="h-full w-full object-cover object-[50%_45%]"
           />
         </div>
+        {/* darken the top so the menu stays readable */}
+        <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-ink-950/80 to-transparent" />
         {/* blend the footage edge into the page */}
         <div className="absolute inset-0 bg-gradient-to-t from-ink-950 via-transparent via-40% to-ink-950/40 lg:bg-gradient-to-r lg:from-ink-950 lg:via-transparent lg:via-30% lg:to-transparent" />
       </motion.div>
