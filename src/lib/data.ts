@@ -28,6 +28,7 @@ export const news: { date: string; text: string; href?: string }[] = [
   { date: "Nov 2026", text: "Built a Drone SLAM Simulator to practise mapping before the real drone, with a 24-page manual.", href: "/docs/drone-slam-simulator-manual.pdf" },
   { date: "Nov 2026", text: "Found that loop closure made SLAM worse in a repetitive maze: 0.10 m vs 0.42 m mean error over 3 runs each." },
   { date: "Sep 2026", text: "Internship extended by six months to work on the NIDAR 2.0 AirMouse indoor mapping mission." },
+  { date: "Aug 2026", text: "Guided 50-55 participants from drone assembly to first flight at the Drone Workshop, Department of Electronics Engineering, IIT (ISM) Dhanbad (22 Aug)." },
   { date: "Jul 2026", text: "Submitted a 56-page internship report on UAV flight-log analysis and vision-based landing.", href: "/docs/internship-report-uav-flight-logs-vision-landing.pdf" },
   { date: "May 2026", text: "Joined the Drone Electronics Laboratory, IIT (ISM) Dhanbad, as a summer project intern." },
   { date: "2026", text: "ISRO IRoC-U 2026 with Team AADISHAKTI: reached the elimination round; secured INR 1,00,000 sponsorship from SAIL." },
@@ -118,6 +119,45 @@ export const projects: Project[] = [
     links: [],
   },
   {
+    id: "builds",
+    title: "Multirotor builds and flight testing",
+    kicker: "Hardware · 2026",
+    summary:
+      "Built and flown quadcopter, hexacopter, octacopter, 5-inch FPV and micro FPV drones at the Drone Electronics Laboratory: every part chosen from its datasheet, then integrated, set up and tested in the field.",
+    points: [
+      "Assembly, wiring and autopilot setup on Pixhawk (ArduPilot / PX4), with SBUS receivers, CAN GPS, I2C and UART sensors.",
+      "Waypoint missions, geofence and RTL / battery failsafes set up in Mission Planner.",
+      "Herelink air and ground unit (HD video + telemetry) and a SIYI A8 gimbal camera set up and run.",
+    ],
+    tags: ["ArduPilot", "PX4", "Pixhawk", "Mission Planner", "Herelink", "SIYI A8"],
+    media: [
+      { kind: "video", src: "/video/flight-test-track-1.mp4", poster: "/img/flight-test-track-1-poster.jpg", alt: "Multirotor taking off and flying at the stadium track", caption: "Flight test at the track" },
+      { kind: "video", src: "/video/flight-test-high-alt.mp4", poster: "/img/flight-test-high-alt-poster.jpg", alt: "Multirotor flying at height", caption: "Flight test at height" },
+      { kind: "video", src: "/video/flight-test-field.mp4", poster: "/img/flight-test-field-poster.jpg", alt: "Multirotor flights on an open field", caption: "Field flight tests" },
+      { kind: "image", src: "/img/multirotor-team.jpg", alt: "Team holding two multirotors outdoors", caption: "Lab multirotors on test day" },
+      { kind: "image", src: "/img/micro-fpv.jpg", alt: "Micro FPV drone with ducted propellers held in hand", caption: "Micro FPV build" },
+    ],
+    links: [],
+  },
+  {
+    id: "vtol",
+    title: "Fixed-wing hybrid VTOL",
+    kicker: "Hardware · Summer 2026",
+    summary:
+      "A hybrid VTOL prototype built from scratch in a 3-member team at the Drone Electronics Laboratory, IIT (ISM) Dhanbad.",
+    points: [
+      "Selected motors, propellers, ESCs and battery from datasheets using thrust-to-weight, propeller sizing and motor rating calculations.",
+      "Iterated FDM 3D-printed parts again and again for strength and minimal supports.",
+      "Integrated, debugged and flight-tested the airframe.",
+    ],
+    tags: ["Fixed-wing VTOL", "Propulsion sizing", "FDM 3D printing", "Integration"],
+    media: [
+      { kind: "video", src: "/video/vtol-night-flight-test.mp4", poster: "/img/vtol-night-flight-test-poster.jpg", alt: "Fixed-wing hybrid VTOL taking off and flying in a night test", caption: "VTOL night flight test" },
+      { kind: "image", src: "/img/vtol-team.jpg", alt: "Team holding the fixed-wing hybrid VTOL prototype", caption: "The VTOL prototype with the team" },
+    ],
+    links: [],
+  },
+  {
     id: "sim",
     title: "Drone SLAM Simulator",
     kicker: "Simulation · Practice project",
@@ -173,6 +213,26 @@ export const projects: Project[] = [
       { kind: "image", src: "/img/landing-node-sketch.jpg", alt: "Hand-drawn ROS node architecture", caption: "Node architecture, first sketch" },
     ],
     links: [{ label: "Slides (PDF)", href: "/docs/internship-presentation.pdf" }],
+  },
+  {
+    id: "workshop",
+    title: "Drone Workshop, IIT (ISM) Dhanbad",
+    kicker: "Teaching · 22 Aug 2026",
+    summary:
+      "Drone workshop at the Department of Electronics Engineering, IIT (ISM) Dhanbad, where I guided 50-55 participants from drone assembly to first flight.",
+    points: [
+      "Hands-on assembly at the tables: frame, motors, ESCs, flight controller and wiring.",
+      "Took the participants from a box of parts to a flying drone.",
+    ],
+    tags: ["Teaching", "Drone assembly", "Flight setup"],
+    media: [
+      { kind: "image", src: "/img/workshop-welcome.jpg", alt: "Welcome slide of the Drone Workshop, Department of Electronics Engineering, IIT (ISM) Dhanbad", caption: "Workshop welcome slide" },
+      { kind: "image", src: "/img/workshop-handson-1.jpg", alt: "Participants assembling a drone at a lab table", caption: "Hands-on assembly" },
+      { kind: "image", src: "/img/workshop-handson-2.jpg", alt: "Guiding participants during drone assembly", caption: "Guiding a group" },
+      { kind: "image", src: "/img/workshop-class.jpg", alt: "Workshop hall with participants", caption: "Workshop hall" },
+      { kind: "image", src: "/img/iitism-team.jpg", alt: "Group photo in front of the IIT (ISM) Dhanbad sign", caption: "At IIT (ISM) Dhanbad" },
+    ],
+    links: [],
   },
 ];
 
