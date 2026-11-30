@@ -1,5 +1,5 @@
 import { skills } from "@/lib/data";
-import { Fade, RiseHeading, Rule } from "./motion";
+import { Fade, RiseHeading } from "./motion";
 
 export default function Skills() {
   return (
@@ -8,29 +8,21 @@ export default function Skills() {
         <p className="label col-span-12">
           <span className="text-signal">04</span> — Skills
         </p>
-        <RiseHeading text="Tools I use." className="display col-span-12 text-[clamp(44px,6vw,104px)] lg:col-span-7" />
-        <p data-rv className="rv-fade col-span-12 max-w-[46ch] text-[clamp(15px,1.15vw,18px)] leading-relaxed text-paper-dim lg:col-span-5 lg:self-end">
-          Python first, ROS 2 every day, and enough hardware to wire up what I write.
-        </p>
+        <RiseHeading text="Tools I use." className="display col-span-12 text-[clamp(44px,6vw,104px)]" />
       </div>
-      <div className="mt-[clamp(40px,5vw,80px)]">
+      <div className="mt-[clamp(32px,4vw,64px)] grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
         {skills.map((s, i) => (
-          <div key={s.area}>
-            <Rule d={i * 60} className="bg-ink-700" />
-            <Fade d={i * 60 + 120} className="grid grid-cols-1 gap-3 py-6 lg:grid-cols-12 lg:gap-6">
-              <p className="label pt-1 lg:col-span-3">{s.area}</p>
-              <p className="min-w-0 font-serif text-[clamp(19px,1.7vw,26px)] leading-snug text-paper lg:col-span-9">
-                {s.items.map((it, k) => (
-                  <span key={it}>
-                    {it}
-                    {k < s.items.length - 1 && <span className="px-2 text-ink-600">/</span>}{" "}
-                  </span>
-                ))}
-              </p>
-            </Fade>
-          </div>
+          <Fade key={s.area} d={(i % 3) * 80} className="border-t border-ink-700 pt-5">
+            <p className="label">{s.area}</p>
+            <div className="mt-4 flex flex-wrap gap-1.5">
+              {s.items.map((it) => (
+                <span key={it} className="tag text-[12.5px] text-paper">
+                  {it}
+                </span>
+              ))}
+            </div>
+          </Fade>
         ))}
-        <Rule className="bg-ink-700" />
       </div>
     </section>
   );

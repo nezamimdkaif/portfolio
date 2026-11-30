@@ -9,34 +9,28 @@ export default function Hero() {
     <section id="top" className="relative overflow-hidden pt-[var(--nav-h)] lg:flex lg:min-h-[100svh] lg:items-center">
       <div className="shell relative z-10 pt-10 sm:pt-14 lg:pt-0">
         <div className="flex flex-col gap-8 lg:max-w-[46vw]">
-          <Fade className="label flex flex-wrap items-center gap-x-3 gap-y-1">
+          <Fade className="label flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-3">
             <span className="text-paper">{profile.role}</span>
-            <span className="h-px w-8 bg-ink-600" />
-            <span className="flex items-center gap-2 text-signal">
+            <span className="hidden h-px w-8 bg-ink-600 sm:block" />
+            <span className="flex items-center gap-2 whitespace-nowrap text-[11px] tracking-[0.1em] text-signal sm:text-[12px] sm:tracking-[0.16em]">
               <span className="h-1.5 w-1.5 rounded-full bg-signal" />
               {availability}
             </span>
           </Fade>
 
-          <h1 data-rv className="display text-[clamp(44px,min(6.4vw,11.5vh),112px)]" aria-label={profile.tagline}>
+          <h1 data-rv className="display text-[clamp(52px,min(7.4vw,13vh),132px)] leading-[0.95]" aria-label={profile.name}>
             <span className="block">
-              <Words text="I build autonomy" d={150} />
+              <Words text="Md Kaif" d={150} />
             </span>
             <span className="block">
-              <Words text="for robots that fly" d={280} />
-            </span>
-            <span className="block">
-              <span className="redact" style={{ "--d": "1100ms" } as CSSProperties}>
-                <Words text="without GPS." d={410} className="italic text-signal" />
-                <span className="redact-bar" aria-hidden />
-              </span>
+              <Words text="Nezami" d={280} className="italic text-signal" />
             </span>
           </h1>
 
-          <Fade d={900} className="max-w-[560px]">
-            <p className="text-[clamp(16px,1.25vw,19px)] leading-relaxed text-paper-dim">
-              I&apos;m <span className="text-paper">{profile.name}</span>, a third-year ECE undergraduate at BIT Sindri (B.Tech, 2024–2028) and Project
-              Intern at the Drone Electronics Laboratory, IIT (ISM) Dhanbad.
+          <Fade d={700} className="max-w-[560px]">
+            <p className="text-[clamp(17px,1.35vw,21px)] leading-relaxed text-paper-dim">
+              Drone builds, flight testing and LiDAR mapping at the <span className="text-paper">Drone Electronics Laboratory, IIT (ISM) Dhanbad</span>.
+              B.Tech ECE, BIT Sindri.
             </p>
           </Fade>
 
@@ -69,32 +63,24 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* three photos at different depths: each drifts at its own speed while scrolling */}
-      <div className="pointer-events-none relative mt-14 h-[110vw] sm:h-[88vw] lg:absolute lg:inset-0 lg:mt-0 lg:h-auto">
-        <figure className="absolute left-[4vw] top-0 w-[62vw] lg:left-auto lg:right-[5vw] lg:top-[calc(var(--nav-h)+6vh)] lg:w-[30vw]">
-          <Photo
-            eager
-            shift={60}
-            d={350}
-            className="aspect-[4/5]"
-            m={{ kind: "image", src: "/img/airmouse-drone.jpg", alt: "The AirMouse quadcopter with a 2D LiDAR on top" }}
-          />
-          <figcaption data-rv className="rv-fade label mt-3" style={{ "--d": "1300ms" } as CSSProperties}>
-            AirMouse · indoor GPS-denied mapping
-          </figcaption>
-        </figure>
-        <div className="absolute bottom-0 right-[4vw] w-[44vw] lg:bottom-[8vh] lg:left-[45vw] lg:right-auto lg:w-[17vw]">
-          <Photo
-            shift={110}
-            d={550}
-            className="aspect-[4/3]"
-            m={{ kind: "image", src: "/img/vtol-night-flight-test-poster.jpg", alt: "Fixed-wing hybrid VTOL during a night flight test" }}
-          />
-        </div>
-        <div className="absolute right-[6vw] top-[-6vw] w-[26vw] lg:right-[2vw] lg:top-[calc(var(--nav-h)+2vh)] lg:w-[10vw]">
-          <Photo shift={30} d={700} className="aspect-square" m={{ kind: "image", src: "/img/micro-fpv.jpg", alt: "Mini whoop micro FPV drone held in hand" }} />
-        </div>
-      </div>
+      {/* real footage: hexacopter take-off from a lab flight test */}
+      <figure className="relative mx-[var(--gutter)] mt-12 lg:absolute lg:right-[var(--gutter)] lg:top-1/2 lg:mx-0 lg:mt-0 lg:w-[min(36vw,520px)] lg:-translate-y-[46%]">
+        <Photo
+          eager
+          shift={30}
+          d={300}
+          className="aspect-[4/5] overflow-hidden rounded-[14px]"
+          m={{
+            kind: "video",
+            src: "/video/hexacopter-takeoff.mp4",
+            poster: "/img/hexacopter-takeoff-poster.jpg",
+            alt: "Hexacopter spinning up and taking off during a flight test",
+          }}
+        />
+        <figcaption data-rv className="rv-fade label mt-3" style={{ "--d": "1200ms" } as CSSProperties}>
+          Hexacopter take-off · flight test
+        </figcaption>
+      </figure>
 
       <a href="#about" className="absolute bottom-6 left-[var(--gutter)] hidden items-center gap-3 lg:flex" aria-label="Scroll down">
         <span className="relative block h-10 w-px overflow-hidden bg-ink-700">

@@ -2,10 +2,10 @@
 
 export const profile = {
   name: "Md Kaif Nezami",
-  role: "Robotics and UAV Autonomy",
-  tagline: "I build autonomy software for robots that fly without GPS.",
+  role: "UAV Systems Engineering",
+  tagline: "I build, wire and flight-test drones.",
   intro:
-    "Third-year Electronics and Communication Engineering undergraduate at BIT Sindri (B.Tech, 2024–2028) and Project Intern at the Drone Electronics Laboratory, IIT (ISM) Dhanbad. I develop autonomy software for drones that must navigate without GPS, with a focus on LiDAR SLAM, sensor integration and simulation-to-hardware testing in Python and ROS 2.",
+    "Third-year Electronics and Communication Engineering undergraduate at BIT Sindri (B.Tech, 2024–2028) and Project Intern at the Drone Electronics Laboratory, IIT (ISM) Dhanbad. I select parts, integrate and flight-test multirotors and a VTOL, analyse flight logs, and am now working on indoor LiDAR mapping with ROS 2 for the AirMouse drone.",
   location: "Dhanbad, Jharkhand, India",
   email: "mdkaif.ece24@bitsindri.ac.in",
   github: "https://github.com/nezamimdkaif",
@@ -17,10 +17,9 @@ export const profile = {
 export const availability = "Open to internships · Immediate start";
 
 export const stats = [
-  { value: "0.10 m", label: "SLAM error in my loop-closure study" },
+  { value: "0.42 m", label: "mean SLAM error with loop closure on, vs 0.10 m off" },
   { value: "12", label: "UAV flight logs analysed" },
   { value: "50 Hz", label: "IMU streamed over MAVLink" },
-  { value: "56 pp", label: "internship report written" },
 ];
 
 export const news: { date: string; text: string; href?: string }[] = [
@@ -67,10 +66,10 @@ export const experience: Experience[] = [
     note: "Guide: Prof. Ravi Kumar Gangwar | Project Leader: Dr. Mohd Aijaz Siddiqui. Extended by six months.",
     points: [
       "Reviewed 12 ArduCopter DataFlash logs in Mission Planner and MAVExplorer; GPS/compass inconsistency recurred across flights. Root-caused a payload-test crash (S500 quad, 950 g payload): true loss of control (roll 47°, pitch −38°), vibration up to ~42 m/s² vs ≤21 baseline; ruled out pilot input, throttle and altitude faults.",
-      "Designed a GPS-independent precision landing system: nested OpenCV ArUco markers (0.2 - 15 m) on a Raspberry Pi 4, with Python ROS 2 nodes commanding a Cube Orange over MAVROS. Verified in simulation.",
+      "Built an early-stage ArUco precision-landing prototype: nested OpenCV markers (designed for 0.2 - 15 m) on a Raspberry Pi 4, with Python ROS 2 nodes for a Cube Orange over MAVROS. Tested in Gazebo only.",
       "Built a fixed-wing VTOL prototype from scratch in a 3-member team through 3D-printing design-print-test cycles.",
     ],
-    tags: ["MAVExplorer", "OpenCV", "ArUco", "MAVROS", "PX4 SITL"],
+    tags: ["MAVExplorer", "OpenCV", "ArUco", "MAVROS", "Gazebo"],
     photo: { src: "/img/iitism-team.jpg", alt: "Summer interns with the professor and guide in front of the IIT (ISM) Dhanbad sign", caption: "Summer internship team with our professor and guide, IIT (ISM) Dhanbad" },
   },
   {
@@ -103,26 +102,6 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    id: "real-slam",
-    title: "LiDAR SLAM on the real drone",
-    kicker: "Hardware · Nov 2026",
-    summary:
-      "First real 2D map from the drone's own sensors: a room and corridor mapped by carrying the drone by hand, with Cartographer running on the onboard Raspberry Pi 4.",
-    points: [
-      "RPLIDAR A2M12 on USB, Pixhawk 6C IMU over TELEM2 UART via MAVROS at 50 Hz.",
-      "Cartographer 2D runs on the Pi; map and TF viewed live on a laptop in RViz.",
-      "Solved WiFi DDS discovery with Fast DDS unicast peers between ROS 2 Humble and Jazzy.",
-    ],
-    tags: ["ROS 2 Humble", "Cartographer", "MAVROS", "RPLIDAR", "Raspberry Pi 4"],
-    media: [
-      { kind: "image", src: "/img/airmouse-drone.jpg", alt: "The AirMouse quadcopter with a 2D LiDAR mounted on top", caption: "The AirMouse drone, 2D LiDAR on top" },
-      { kind: "video", src: "/video/real-map-building.mp4", alt: "RViz view of the map being built on the real drone", caption: "Map building live in RViz (8x speed)" },
-      { kind: "image", src: "/img/real-map-final.jpg", alt: "Final 2D occupancy map of a room and corridor", caption: "Final map: room and corridor" },
-      { kind: "image", src: "/img/real-map-top.jpg", alt: "Final map seen from above", caption: "Final map from above" },
-    ],
-    links: [],
-  },
-  {
     id: "builds",
     title: "Multirotor builds and flight testing",
     kicker: "Hardware · 2026",
@@ -135,8 +114,8 @@ export const projects: Project[] = [
     ],
     tags: ["ArduPilot", "PX4", "Pixhawk", "Mission Planner", "Herelink", "SIYI A8"],
     media: [
+      { kind: "video", src: "/video/flight-test-high-alt.mp4", poster: "/img/flight-test-high-alt-poster.jpg", alt: "Hexacopter taking off and flying during a flight test", caption: "Hexacopter flight test" },
       { kind: "video", src: "/video/flight-test-track-1.mp4", poster: "/img/flight-test-track-1-poster.jpg", alt: "Multirotor taking off and flying at the stadium track", caption: "Flight test at the track" },
-      { kind: "video", src: "/video/flight-test-high-alt.mp4", poster: "/img/flight-test-high-alt-poster.jpg", alt: "Multirotor flying at height", caption: "Flight test at height" },
       { kind: "video", src: "/video/flight-test-field.mp4", poster: "/img/flight-test-field-poster.jpg", alt: "Multirotor flights on an open field", caption: "Field flight tests" },
       { kind: "image", src: "/img/quad-build-wiring.jpg", alt: "Quadcopter frame seen from above with flight controller and wiring installed", caption: "Quad build: flight controller and wiring" },
       { kind: "image", src: "/img/quad-build-parts.jpg", alt: "Frame, ESCs, battery and radio transmitter laid out before assembly", caption: "Parts laid out before assembly" },
@@ -151,7 +130,7 @@ export const projects: Project[] = [
       "A hybrid VTOL prototype built from scratch in a 3-member team at the Drone Electronics Laboratory, IIT (ISM) Dhanbad.",
     points: [
       "Selected motors, propellers, ESCs and battery from datasheets using thrust-to-weight, propeller sizing and motor rating calculations.",
-      "Iterated FDM 3D-printed parts again and again for strength and minimal supports.",
+      "Iterated FDM 3D-printed parts for strength and minimal supports.",
       "Integrated, debugged and flight-tested the airframe.",
     ],
     tags: ["Fixed-wing VTOL", "Propulsion sizing", "FDM 3D printing", "Integration"],
@@ -163,19 +142,58 @@ export const projects: Project[] = [
     links: [],
   },
   {
-    id: "lab",
-    title: "Drone Electronics Laboratory",
-    kicker: "Lab hardware · IIT (ISM) Dhanbad",
+    id: "logs",
+    title: "UAV flight-log analysis",
+    kicker: "Data · Summer 2026",
     summary:
-      "The drones and hardware I build, fly and work with every day at the Drone Electronics Laboratory, IIT (ISM) Dhanbad.",
+      "Explained crashes and erratic motors on lab multirotors by reading their DataFlash logs, then reconstructed and animated the flight paths.",
     points: [
-      "Mini whoop (micro FPV) with ducted propellers, built and flown indoors.",
-      "Flight controllers and links: Pixhawk 6C, Cube Orange, Herelink, SIYI A8 gimbal camera.",
-      "Companion computers and sensors: Raspberry Pi 4 / 5, Jetson Orin Nano, RPLIDAR A2M12, optical flow, rangefinder.",
+      "12 ArduCopter DataFlash logs reviewed in Mission Planner and MAVExplorer; GPS/compass inconsistency recurred across flights.",
+      "Root-caused a payload-test crash (S500 quad, 950 g payload): roll 47°, pitch −38°, a true loss of control.",
+      "Vibration up to ~42 m/s² vs ≤21 baseline; pilot input, throttle and altitude ruled out as direct causes.",
     ],
-    tags: ["Mini whoop", "Pixhawk 6C", "Cube Orange", "Herelink", "Jetson Orin Nano"],
+    tags: ["Mission Planner", "MAVExplorer", "Python", "Matplotlib", "OpenCV"],
     media: [
-      { kind: "image", src: "/img/micro-fpv.jpg", alt: "Mini whoop micro FPV drone with ducted propellers held in hand", caption: "Mini whoop (micro FPV)" },
+      { kind: "video", src: "/video/flight-path-reconstruction.mp4", alt: "Animated flight path reconstructed from a log", caption: "Flight path reconstructed from a DataFlash log" },
+    ],
+    links: [{ label: "Report (PDF)", href: "/docs/internship-report-uav-flight-logs-vision-landing.pdf" }],
+  },
+  {
+    id: "landing",
+    title: "Vision-based precision landing",
+    kicker: "Perception · Summer 2026",
+    summary:
+      "An early-stage landing prototype that uses nested ArUco markers instead of GPS for the final descent. Tested in Gazebo simulation so far.",
+    points: [
+      "Nested markers designed to stay detectable from 0.2 m to 15 m.",
+      "Two Python ROS 2 nodes on a Raspberry Pi 4 send descent commands to a Cube Orange over MAVROS (in simulation).",
+      "Next step: move from simulation to the real drone on the landing pad.",
+    ],
+    tags: ["OpenCV", "ArUco", "ROS 2", "MAVROS", "Gazebo"],
+    media: [
+      { kind: "image", src: "/img/landing-drone-pad-1.jpg", alt: "Quadrotor on the ArUco landing pad", caption: "Test drone on the ArUco pad" },
+      { kind: "video", src: "/video/aruco-landing-gazebo.mp4", alt: "Drone landing on an ArUco marker in Gazebo", caption: "ArUco landing in Gazebo" },
+      { kind: "image", src: "/img/landing-node-sketch.jpg", alt: "Hand-drawn ROS node architecture", caption: "Node architecture, first sketch" },
+    ],
+    links: [{ label: "Slides (PDF)", href: "/docs/internship-presentation.pdf" }],
+  },
+  {
+    id: "real-slam",
+    title: "AirMouse: LiDAR mapping on the real drone",
+    kicker: "In progress · Nov 2026",
+    summary:
+      "First real 2D map from the drone's own sensors: a room and corridor mapped by carrying the drone by hand, with Cartographer running on the onboard Raspberry Pi 4.",
+    points: [
+      "RPLIDAR A2M12 on USB, Pixhawk 6C IMU over TELEM2 UART via MAVROS at 50 Hz.",
+      "Cartographer 2D runs on the Pi; map and TF viewed live on a laptop in RViz.",
+      "Solved WiFi DDS discovery with Fast DDS unicast peers between ROS 2 Humble and Jazzy.",
+    ],
+    tags: ["ROS 2 Humble", "Cartographer", "MAVROS", "RPLIDAR", "Raspberry Pi 4"],
+    media: [
+      { kind: "image", src: "/img/airmouse-drone.jpg", alt: "The AirMouse quadcopter with a 2D LiDAR mounted on top", caption: "The AirMouse drone, 2D LiDAR on top" },
+      { kind: "video", src: "/video/real-map-building.mp4", alt: "RViz view of the map being built on the real drone", caption: "Map building live in RViz (8x speed)" },
+      { kind: "image", src: "/img/real-map-final.jpg", alt: "Final 2D occupancy map of a room and corridor", caption: "Final map: room and corridor" },
+      { kind: "image", src: "/img/real-map-top.jpg", alt: "Final map seen from above", caption: "Final map from above" },
     ],
     links: [],
   },
@@ -203,40 +221,21 @@ export const projects: Project[] = [
     ],
   },
   {
-    id: "logs",
-    title: "UAV flight-log analysis",
-    kicker: "Data · Summer 2026",
+    id: "lab",
+    title: "Drone Electronics Laboratory",
+    kicker: "Lab hardware · IIT (ISM) Dhanbad",
     summary:
-      "Explained crashes and erratic motors on lab multirotors by reading their DataFlash logs, then reconstructed and animated the flight paths.",
+      "The drones and hardware I build, fly and work with at the Drone Electronics Laboratory, IIT (ISM) Dhanbad.",
     points: [
-      "12 ArduCopter DataFlash logs reviewed in Mission Planner and MAVExplorer; GPS/compass inconsistency recurred across flights.",
-      "Root-caused a payload-test crash (S500 quad, 950 g payload): roll 47°, pitch −38°, a true loss of control.",
-      "Vibration up to ~42 m/s² vs ≤21 baseline; pilot input, throttle and altitude ruled out as direct causes.",
+      "Mini whoop (micro FPV) with ducted propellers, built and flown indoors.",
+      "Flight controllers and links: Pixhawk 6C, Cube Orange, Herelink, SIYI A8 gimbal camera.",
+      "Companion computers and sensors: Raspberry Pi 4 / 5, Jetson Orin Nano, RPLIDAR A2M12, optical flow, rangefinder.",
     ],
-    tags: ["Mission Planner", "MAVExplorer", "Python", "Matplotlib", "OpenCV"],
+    tags: ["Mini whoop", "Pixhawk 6C", "Cube Orange", "Herelink", "Jetson Orin Nano"],
     media: [
-      { kind: "video", src: "/video/flight-path-reconstruction.mp4", alt: "Animated flight path reconstructed from a log", caption: "Flight path reconstructed from a DataFlash log" },
+      { kind: "image", src: "/img/micro-fpv.jpg", alt: "Mini whoop micro FPV drone with ducted propellers held in hand", caption: "Mini whoop (micro FPV)" },
     ],
-    links: [{ label: "Report (PDF)", href: "/docs/internship-report-uav-flight-logs-vision-landing.pdf" }],
-  },
-  {
-    id: "landing",
-    title: "Vision-based precision landing",
-    kicker: "Perception · Summer 2026",
-    summary:
-      "A landing system that does not need GPS: nested ArUco markers give the drone its pose, and ROS 2 nodes steer the descent through MAVROS.",
-    points: [
-      "Nested markers keep detection working from 0.2 m to 15 m.",
-      "Two Python ROS 2 nodes on a Raspberry Pi 4 command a Cube Orange for closed-loop descent.",
-      "Detection and correction verified in simulation; hardware set up on the landing pad.",
-    ],
-    tags: ["OpenCV", "ArUco", "ROS 2", "MAVROS", "Gazebo"],
-    media: [
-      { kind: "image", src: "/img/landing-drone-pad-1.jpg", alt: "Quadrotor on the ArUco landing pad", caption: "Test drone on the ArUco pad" },
-      { kind: "video", src: "/video/aruco-landing-gazebo.mp4", alt: "Drone landing on an ArUco marker in Gazebo", caption: "ArUco landing in Gazebo" },
-      { kind: "image", src: "/img/landing-node-sketch.jpg", alt: "Hand-drawn ROS node architecture", caption: "Node architecture, first sketch" },
-    ],
-    links: [{ label: "Slides (PDF)", href: "/docs/internship-presentation.pdf" }],
+    links: [],
   },
   {
     id: "workshop",
@@ -246,7 +245,6 @@ export const projects: Project[] = [
       "Drone workshop at the Department of Electronics Engineering, IIT (ISM) Dhanbad, where I guided 50-55 participants from drone assembly to first flight.",
     points: [
       "Hands-on assembly at the tables: frame, motors, ESCs, flight controller and wiring.",
-      "Took the participants from a box of parts to a flying drone.",
     ],
     tags: ["Teaching", "Drone assembly", "Flight setup"],
     media: [

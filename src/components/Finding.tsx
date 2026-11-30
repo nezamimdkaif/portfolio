@@ -32,15 +32,14 @@ export default function Finding() {
   const [step, setStep] = useState(0);
   useMotionValueEvent(scrollYProgress, "change", (v) => setStep(v < 0.33 ? 0 : v < 0.66 ? 1 : 2));
 
-  const onOpacity = useTransform(scrollYProgress, [0.28, 0.42], [0, 1]);
-  const offOpacity = useTransform(scrollYProgress, [0.28, 0.42], [1, 0.0]);
+  const onPanel = useTransform(scrollYProgress, [0.28, 0.42], [0.25, 1]);
   const bars = useTransform(scrollYProgress, [0.6, 0.8], [0, 1]);
   const max = 0.6;
   const offWidth = useTransform(bars, (x) => `${(loopClosure.avgOff / max) * 100 * x}%`);
   const onWidth = useTransform(bars, (x) => `${(loopClosure.avgOn / max) * 100 * x}%`);
 
   return (
-    <section id="finding" ref={ref} className="relative mt-[clamp(40px,6vw,96px)] h-[300vh] border-y border-ink-700 bg-ink-900">
+    <section id="finding" ref={ref} className="relative h-[300vh] border-y border-ink-700 bg-ink-900">
       <div className="sticky top-0 flex h-screen items-center overflow-hidden pt-14">
         <div className="shell grid items-center gap-10 gap-y-5 lg:grid-cols-2">
           <div>
@@ -85,16 +84,22 @@ export default function Finding() {
             </motion.div>
           </div>
 
-          <div className="relative">
-            <div className="relative mx-auto aspect-square w-[min(15rem,55vw)] overflow-hidden rounded-[10px] bg-[#EBEFEE] p-6 lg:w-full lg:max-w-md">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <motion.img style={{ opacity: offOpacity }} src={getAssetPath("/img/lc-off.png")} alt="SLAM map with loop closure off: straight, square walls" className="absolute inset-6 h-[calc(100%-3rem)] w-[calc(100%-3rem)] object-contain [image-rendering:pixelated]" />
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <motion.img style={{ opacity: onOpacity }} src={getAssetPath("/img/lc-on.png")} alt="SLAM map with loop closure on: doubled, rotated walls" className="absolute inset-6 h-[calc(100%-3rem)] w-[calc(100%-3rem)] object-contain [image-rendering:pixelated]" />
-            </div>
-            <p className="mt-2 text-center font-mono text-[11.5px] text-paper-mute md:mt-3 md:text-[12.5px]">
-              {step === 0 ? "Map with loop closure OFF: walls straight and square" : "Map with loop closure ON: doubled, rotated walls"}
-            </p>
+          <div className="grid grid-cols-2 gap-3 md:gap-5">
+            {[
+              { src: "/img/lc-off.png", tag: "Loop closure OFF", note: "walls straight and square", alt: "SLAM map with loop closure off: straight, square walls", o: undefined },
+              { src: "/img/lc-on.png", tag: "Loop closure ON", note: "walls doubled and rotated", alt: "SLAM map with loop closure on: doubled, rotated walls", o: onPanel },
+            ].map((m) => (
+              <motion.figure key={m.src} style={{ opacity: m.o }}>
+                <div className="aspect-square overflow-hidden rounded-[10px] bg-[#EBEFEE] p-3 md:p-5">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={getAssetPath(m.src)} alt={m.alt} className="h-full w-full object-contain [image-rendering:pixelated]" />
+                </div>
+                <figcaption className="mt-3 font-mono text-[12px] leading-snug md:text-[13px]">
+                  <span className={m.o ? "text-signal" : "text-paper"}>{m.tag}</span>
+                  <span className="block text-paper-mute">{m.note}</span>
+                </figcaption>
+              </motion.figure>
+            ))}
           </div>
         </div>
       </div>

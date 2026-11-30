@@ -42,13 +42,28 @@ export default function Experience() {
                   </Fade>
                 )}
                 <ul className="mt-6 space-y-3">
-                  {e.points.map((pt, k) => (
-                    <Fade key={pt} as="li" d={200 + k * 70} className="flex gap-3 text-[15.5px] leading-relaxed text-paper-dim">
+                  {e.points.slice(0, 2).map((pt, k) => (
+                    <Fade key={pt} as="li" d={200 + k * 70} className="flex gap-3 text-[16px] leading-relaxed text-paper-dim">
                       <span className="mt-[12px] h-px w-4 shrink-0 bg-signal" />
                       <span>{pt}</span>
                     </Fade>
                   ))}
                 </ul>
+                {e.points.length > 2 && (
+                  <details className="group mt-3">
+                    <summary className="flex cursor-pointer list-none items-center gap-2 font-mono text-[12px] uppercase tracking-[0.14em] text-paper-mute transition-colors hover:text-paper [&::-webkit-details-marker]:hidden">
+                      <span className="inline-block transition-transform duration-300 group-open:rotate-45">+</span> {e.points.length - 2} more
+                    </summary>
+                    <ul className="mt-3 space-y-3">
+                      {e.points.slice(2).map((pt) => (
+                        <li key={pt} className="flex gap-3 text-[16px] leading-relaxed text-paper-dim">
+                          <span className="mt-[12px] h-px w-4 shrink-0 bg-signal" />
+                          <span>{pt}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </details>
+                )}
                 <Fade d={300} className="mt-6 flex flex-wrap gap-1.5">
                   {e.tags.map((t) => (
                     <span key={t} className="tag">

@@ -9,7 +9,7 @@ import Experience from "@/components/Experience";
 import Skills from "@/components/Skills";
 import Docs from "@/components/Docs";
 import Contact from "@/components/Contact";
-import { ScrollMarquee, ScrollRuntime } from "@/components/motion";
+import { ScrollRuntime } from "@/components/motion";
 import { profile } from "@/lib/data";
 
 export default function Home() {
@@ -24,7 +24,6 @@ export default function Home() {
         <ZoomScene />
         <Projects />
         <Finding />
-        <ScrollMarquee text="GPS-denied navigation — LiDAR SLAM — ROS 2 — PX4 / ArduPilot —" />
         <Experience />
         <Skills />
         <Docs />

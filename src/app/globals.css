@@ -44,7 +44,7 @@ body {
     padding-right: var(--gutter);
   }
   .label {
-    @apply font-mono text-[12px] uppercase tracking-[0.16em] text-paper-mute;
+    @apply font-mono text-[12px] uppercase tracking-[0.16em] text-paper-dim;
   }
   .display {
     @apply font-serif font-normal;

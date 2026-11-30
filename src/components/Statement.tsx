@@ -1,6 +1,5 @@
 import type { CSSProperties } from "react";
-import { news, stats } from "@/lib/data";
-import { getAssetPath } from "@/utils";
+import { stats } from "@/lib/data";
 import { Fade, Rule, ScrubText } from "./motion";
 
 export default function Statement() {
@@ -12,11 +11,11 @@ export default function Statement() {
         </p>
         <ScrubText
           className="mt-10 max-w-[1200px] font-serif text-[clamp(28px,min(3.8vw,7vh),58px)] leading-[1.14] tracking-[-0.01em]"
-          text="I develop autonomy software for drones that must navigate without GPS, with a focus on LiDAR SLAM, sensor integration and simulation-to-hardware testing in Python and ROS 2."
+          text="I choose parts from datasheets, wire and set up autopilots, flight-test multirotors and a VTOL, and read flight logs to find out why a drone crashed. Now: indoor LiDAR mapping with ROS 2 on AirMouse."
         />
 
         {/* key numbers */}
-        <div className="mt-[clamp(64px,9vw,140px)] grid grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-4">
+        <div className="mt-[clamp(64px,9vw,140px)] grid grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-3">
           {stats.map((s, i) => (
             <div key={s.label}>
               <Rule d={i * 120} />
@@ -32,29 +31,6 @@ export default function Statement() {
           ))}
         </div>
 
-        {/* latest updates */}
-        <div className="mt-[clamp(80px,10vw,160px)] grid gap-8 lg:grid-cols-12">
-          <p className="label lg:col-span-3">Latest</p>
-          <ul className="lg:col-span-9">
-            {news.slice(0, 5).map((n, i) => (
-              <li key={n.text}>
-                <Rule d={i * 60} className="bg-ink-700" />
-                <Fade d={i * 60 + 100} className="grid gap-1 py-5 sm:grid-cols-[7rem_1fr] sm:gap-6">
-                  <span className="font-mono text-[13px] leading-7 text-paper-mute">{n.date}</span>
-                  <span className="text-[16px] leading-7 text-paper-dim">
-                    {n.href ? (
-                      <a href={getAssetPath(n.href)} target="_blank" rel="noreferrer" className="ulink hover:text-paper">
-                        {n.text}
-                      </a>
-                    ) : (
-                      n.text
-                    )}
-                  </span>
-                </Fade>
-              </li>
-            ))}
-          </ul>
-        </div>
       </div>
     </section>
   );
