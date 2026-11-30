@@ -217,23 +217,6 @@ export const projects: Project[] = [
     ],
   },
   {
-    id: "lab",
-    title: "Drone Electronics Laboratory",
-    kicker: "Lab hardware · IIT (ISM) Dhanbad",
-    summary:
-      "The drones and hardware I build, fly and work with at the Drone Electronics Laboratory, IIT (ISM) Dhanbad.",
-    points: [
-      "Mini whoop (micro FPV) with ducted propellers, built and flown indoors.",
-      "Flight controllers and links: Pixhawk 6C, Cube Orange, Herelink, SIYI A8 gimbal camera.",
-      "Companion computers and sensors: Raspberry Pi 4 / 5, Jetson Orin Nano, RPLIDAR A2M12, optical flow, rangefinder.",
-    ],
-    tags: ["Mini whoop", "Pixhawk 6C", "Cube Orange", "Herelink", "Jetson Orin Nano"],
-    media: [
-      { kind: "image", src: "/img/micro-fpv.jpg", alt: "Mini whoop micro FPV drone with ducted propellers held in hand", caption: "Mini whoop (micro FPV)" },
-    ],
-    links: [],
-  },
-  {
     id: "workshop",
     title: "Drone Workshop, IIT (ISM) Dhanbad",
     kicker: "Teaching · 22 Aug 2026",
