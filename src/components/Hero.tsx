@@ -82,7 +82,7 @@ export default function Hero() {
         </figcaption>
       </figure>
 
-      <a href="#about" className="absolute bottom-6 left-[var(--gutter)] hidden items-center gap-3 lg:flex" aria-label="Scroll down">
+      <a href="#field" className="absolute bottom-6 left-[var(--gutter)] hidden items-center gap-3 lg:flex" aria-label="Scroll down">
         <span className="relative block h-10 w-px overflow-hidden bg-ink-700">
           <span className="cue absolute inset-0 bg-paper" />
         </span>

@@ -51,9 +51,9 @@ export default function ZoomScene() {
         </motion.p>
         <div className="shell pointer-events-none absolute inset-x-0 bottom-[9vh]">
           <motion.div style={{ y: textY, opacity: textO }}>
-            <p className="label text-signal">Field test</p>
-            <p className="display mt-4 max-w-[18ch] text-[clamp(36px,5vw,88px)] leading-[1.04]">
-              Built on the bench, <span className="italic text-signal">tested in the air.</span>
+            <p className="label text-signal">Flight test</p>
+            <p className="display mt-4 max-w-[20ch] text-[clamp(32px,4vw,68px)] leading-[1.06]">
+              Hexacopter fly-by, <span className="italic text-signal">Drone Electronics Laboratory.</span>
             </p>
           </motion.div>
         </div>

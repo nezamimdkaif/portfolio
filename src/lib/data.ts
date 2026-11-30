@@ -114,8 +114,6 @@ export const projects: Project[] = [
     ],
     tags: ["ArduPilot", "PX4", "Pixhawk", "Mission Planner", "Herelink", "SIYI A8"],
     media: [
-      { kind: "video", src: "/video/flight-test-high-alt.mp4", poster: "/img/flight-test-high-alt-poster.jpg", alt: "Hexacopter taking off and flying during a flight test", caption: "Hexacopter flight test" },
-      { kind: "video", src: "/video/flight-test-track-1.mp4", poster: "/img/flight-test-track-1-poster.jpg", alt: "Multirotor taking off and flying at the stadium track", caption: "Flight test at the track" },
       { kind: "video", src: "/video/flight-test-field.mp4", poster: "/img/flight-test-field-poster.jpg", alt: "Multirotor flights on an open field", caption: "Field flight tests" },
       { kind: "image", src: "/img/quad-build-wiring.jpg", alt: "Quadcopter frame seen from above with flight controller and wiring installed", caption: "Quad build: flight controller and wiring" },
       { kind: "image", src: "/img/quad-build-parts.jpg", alt: "Frame, ESCs, battery and radio transmitter laid out before assembly", caption: "Parts laid out before assembly" },

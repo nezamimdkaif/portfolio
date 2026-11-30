@@ -1,6 +1,5 @@
 import Nav from "@/components/Nav";
 import Hero from "@/components/Hero";
-import Statement from "@/components/Statement";
 import FlyThrough from "@/components/FlyThrough";
 import ZoomScene from "@/components/ZoomScene";
 import Projects from "@/components/Projects";
@@ -19,7 +18,6 @@ export default function Home() {
       <Nav />
       <main>
         <Hero />
-        <Statement />
         <FlyThrough />
         <ZoomScene />
         <Projects />

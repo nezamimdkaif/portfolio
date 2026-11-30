@@ -89,9 +89,6 @@ export default function Projects() {
           <span className="text-signal">01</span> — Projects
         </p>
         <RiseHeading text="Selected work." className="display col-span-12 text-[clamp(48px,7vw,124px)] lg:col-span-7" />
-        <p data-rv className="rv-fade col-span-12 max-w-[50ch] text-[clamp(15px,1.15vw,18px)] leading-relaxed text-paper-dim lg:col-span-5 lg:self-end">
-          Builds, flight tests and studies: what I have done so far, and what I am working on now.
-        </p>
       </div>
       <div className="mt-[clamp(24px,4vw,64px)]">
         {projects.map((p, i) => (

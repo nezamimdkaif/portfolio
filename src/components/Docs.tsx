@@ -11,9 +11,6 @@ export default function Docs() {
           <span className="text-signal">05</span> — Documentation
         </p>
         <RiseHeading text="Reports and manuals." className="display col-span-12 text-[clamp(44px,6vw,104px)] lg:col-span-7" />
-        <p data-rv className="rv-fade col-span-12 max-w-[46ch] text-[clamp(15px,1.15vw,18px)] leading-relaxed text-paper-dim lg:col-span-5 lg:self-end">
-          I write down what I build, so others can pick it up and use it.
-        </p>
       </div>
       <div className="mt-[clamp(40px,5vw,80px)]">
         {docs.map((d, i) => (
