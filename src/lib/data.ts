@@ -154,6 +154,7 @@ export const projects: Project[] = [
     tags: ["Fixed-wing VTOL", "Propulsion sizing", "FDM 3D printing", "Integration"],
     media: [
       { kind: "video", src: "/video/vtol-night-flight-test.mp4", poster: "/img/vtol-night-flight-test-poster.jpg", alt: "Fixed-wing hybrid VTOL taking off and flying in a night test", caption: "VTOL night flight test" },
+      { kind: "image", src: "/img/vtol-airframe.jpg", alt: "The fixed-wing hybrid VTOL airframe on the lab bench", caption: "The VTOL airframe" },
       { kind: "image", src: "/img/vtol-team.jpg", alt: "Team holding the fixed-wing hybrid VTOL prototype", caption: "The VTOL prototype with the team" },
     ],
     links: [],
