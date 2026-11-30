@@ -41,6 +41,7 @@ export type Experience = {
   note?: string;
   points: string[];
   tags: string[];
+  photo?: { src: string; alt: string; caption: string };
 };
 
 export const experience: Experience[] = [
@@ -69,6 +70,7 @@ export const experience: Experience[] = [
       "Built a fixed-wing VTOL prototype from scratch in a 3-member team through 3D-printing design-print-test cycles.",
     ],
     tags: ["MAVExplorer", "OpenCV", "ArUco", "MAVROS", "PX4 SITL"],
+    photo: { src: "/img/iitism-team.jpg", alt: "Summer interns with the professor and guide in front of the IIT (ISM) Dhanbad sign", caption: "Summer internship team with our professor and guide, IIT (ISM) Dhanbad" },
   },
   {
     role: "ISRO IRoC-U 2026, reached the elimination round",
@@ -230,7 +232,6 @@ export const projects: Project[] = [
       { kind: "image", src: "/img/workshop-handson-1.jpg", alt: "Participants assembling a drone at a lab table", caption: "Hands-on assembly" },
       { kind: "image", src: "/img/workshop-handson-2.jpg", alt: "Guiding participants during drone assembly", caption: "Guiding a group" },
       { kind: "image", src: "/img/workshop-class.jpg", alt: "Workshop hall with participants", caption: "Workshop hall" },
-      { kind: "image", src: "/img/iitism-team.jpg", alt: "Group photo in front of the IIT (ISM) Dhanbad sign", caption: "At IIT (ISM) Dhanbad" },
     ],
     links: [],
   },

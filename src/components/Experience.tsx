@@ -4,6 +4,7 @@ import { motion, useScroll } from "framer-motion";
 import { useRef } from "react";
 import { experience } from "@/lib/data";
 import { Reveal, SectionHead } from "./ui";
+import { getAssetPath } from "@/utils";
 
 export default function Experience() {
   const ref = useRef<HTMLDivElement>(null);
@@ -44,6 +45,12 @@ export default function Experience() {
                       </span>
                     ))}
                   </div>
+                  {e.photo && (
+                    <figure className="mt-5">
+                      <img src={getAssetPath(e.photo.src)} alt={e.photo.alt} loading="lazy" decoding="async" className="w-full max-w-xl rounded-xl border border-ink-700 object-cover" />
+                      <figcaption className="mt-2 text-[13px] text-paper-mute">{e.photo.caption}</figcaption>
+                    </figure>
+                  )}
                 </div>
               </article>
             </Reveal>
