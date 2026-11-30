@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { projects, type Media, type Project } from "@/lib/data";
@@ -39,7 +39,10 @@ function MediaView({ m }: { m: Media }) {
 
 function Card({ p, i }: { p: Project; i: number }) {
   const [k, setK] = useState(0);
+  const n = p.media.length;
   const m = p.media[k];
+  const go = (d: number) => setK((x) => (x + d + n) % n);
+  const touchX = useRef<number | null>(null);
   return (
     <motion.article
       initial={{ opacity: 0, y: 28 }}
@@ -49,22 +52,55 @@ function Card({ p, i }: { p: Project; i: number }) {
       className="group flex flex-col overflow-hidden rounded-2xl border border-ink-700 bg-card shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-signal-200 hover:shadow-xl hover:shadow-walnut/[0.08]"
     >
       <Tilt>
-        <div className="relative aspect-[16/10] overflow-hidden bg-ink-800">
+        <div
+          className="relative aspect-[16/10] overflow-hidden bg-ink-800"
+          onTouchStart={(e) => (touchX.current = e.touches[0].clientX)}
+          onTouchEnd={(e) => {
+            if (touchX.current === null || n < 2) return;
+            const dx = e.changedTouches[0].clientX - touchX.current;
+            if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1);
+            touchX.current = null;
+          }}
+        >
           <div key={m.src} className="h-full w-full transition-transform duration-500 group-hover:scale-[1.03]">
             <MediaView m={m} />
           </div>
           <span className="absolute left-3 top-3 rounded-full bg-card/90 px-2.5 py-1 text-[12px] font-medium text-paper shadow-sm backdrop-blur">{p.kicker}</span>
-          {p.media.length > 1 && (
-            <div className="absolute bottom-3 left-3 flex gap-1.5">
-              {p.media.map((x, j) => (
-                <button
-                  key={x.src}
-                  onClick={() => setK(j)}
-                  aria-label={`Show ${x.caption ?? x.alt}`}
-                  className={`h-1.5 rounded-full shadow transition-all ${j === k ? "w-6 bg-white" : "w-1.5 bg-white/60 hover:bg-white"}`}
-                />
-              ))}
-            </div>
+          {m.caption && (
+            <span className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent px-3 pb-8 pt-8 text-[12.5px] font-medium text-white">
+              {m.caption}
+            </span>
+          )}
+          {n > 1 && (
+            <>
+              <button
+                onClick={() => go(-1)}
+                aria-label="Previous photo"
+                className="absolute left-2 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-card/90 text-paper shadow-md backdrop-blur transition hover:bg-card md:opacity-0 md:group-hover:opacity-100"
+              >
+                <ChevronLeft size={20} />
+              </button>
+              <button
+                onClick={() => go(1)}
+                aria-label="Next photo"
+                className="absolute right-2 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-card/90 text-paper shadow-md backdrop-blur transition hover:bg-card md:opacity-0 md:group-hover:opacity-100"
+              >
+                <ChevronRight size={20} />
+              </button>
+              <span className="absolute right-3 top-3 rounded-full bg-black/55 px-2.5 py-1 font-mono text-[11.5px] text-white">
+                {k + 1} / {n}
+              </span>
+              <div className="absolute bottom-3 left-3 flex gap-1.5">
+                {p.media.map((x, j) => (
+                  <button
+                    key={x.src}
+                    onClick={() => setK(j)}
+                    aria-label={`Show ${x.caption ?? x.alt}`}
+                    className={`h-1.5 rounded-full shadow transition-all ${j === k ? "w-6 bg-white" : "w-1.5 bg-white/60 hover:bg-white"}`}
+                  />
+                ))}
+              </div>
+            </>
           )}
         </div>
       </Tilt>
