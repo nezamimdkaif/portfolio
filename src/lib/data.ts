@@ -14,7 +14,7 @@ export const profile = {
   resume: "/docs/Md_Kaif_Nezami_Resume.pdf",
 };
 
-export const availability = "Open to robotics internships · Summer 2027";
+export const availability = "Available now for UAV and robotics internships";
 
 export const stats = [
   { value: "0.10 m", label: "SLAM error in my loop-closure study" },
