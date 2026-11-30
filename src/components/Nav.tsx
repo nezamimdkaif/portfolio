@@ -1,16 +1,24 @@
 "use client";
 
-import { motion, useScroll, useSpring } from "framer-motion";
+import { motion, useMotionValueEvent, useScroll, useSpring } from "framer-motion";
 import { useEffect, useState } from "react";
-import { Menu, X } from "lucide-react";
 import { profile, sections } from "@/lib/data";
 import { getAssetPath } from "@/utils";
 
 export default function Nav() {
-  const { scrollYProgress } = useScroll();
+  const { scrollY, scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
+  const [hidden, setHidden] = useState(false);
+  const [solid, setSolid] = useState(false);
   const [active, setActive] = useState("top");
   const [open, setOpen] = useState(false);
+
+  // hide while scrolling down, show again when scrolling up
+  useMotionValueEvent(scrollY, "change", (y) => {
+    const prev = scrollY.getPrevious() ?? 0;
+    setHidden(y > prev && y > 400 && !open);
+    setSolid(y > 40);
+  });
 
   useEffect(() => {
     const els = sections.map((s) => document.getElementById(s.id)).filter(Boolean) as HTMLElement[];
@@ -22,35 +30,39 @@ export default function Nav() {
   }, []);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-ink-700/60 bg-ink-950/80 backdrop-blur-md">
-      <div className="mx-auto flex h-14 max-w-page items-center justify-between px-4 md:px-6">
-        <a href="#top" className="flex items-center gap-2 text-sm font-medium tracking-wide text-paper">
-          <span className="flex h-7 w-7 items-center justify-center rounded-sm border border-signal font-mono text-[11px] font-semibold text-signal">MK</span>
+    <header
+      className={`fixed inset-x-0 top-0 z-50 transition-[transform,background-color] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+        hidden ? "-translate-y-full" : "translate-y-0"
+      } ${solid || open ? "bg-ink-950/75 backdrop-blur-md" : "bg-transparent"}`}
+    >
+      <div className="shell flex h-[var(--nav-h)] items-center justify-between">
+        <a href="#top" className="font-serif text-[19px] tracking-tight text-paper">
           {profile.name}
         </a>
-        <nav className="hidden items-center gap-6 md:flex" aria-label="Sections">
+        <nav className="hidden items-center gap-7 lg:flex" aria-label="Sections">
           {sections.slice(1).map((s) => (
-            <a key={s.id} href={`#${s.id}`} className={`font-mono text-[12.5px] uppercase tracking-[0.1em] transition-colors ${active === s.id ? "text-signal" : "text-paper-dim hover:text-paper"}`}>
+            <a key={s.id} href={`#${s.id}`} className={`ulink text-[14px] transition-colors ${active === s.id ? "text-paper" : "text-paper/60 hover:text-paper"}`}>
               {s.label}
             </a>
           ))}
-          <a href={getAssetPath(profile.resume)} target="_blank" rel="noreferrer" className="btn btn-primary px-3.5 py-1.5">
+          <a href={getAssetPath(profile.resume)} target="_blank" rel="noreferrer" className="btn btn-primary px-4 py-1.5">
             Resume
           </a>
         </nav>
-        <button className="p-2 text-paper md:hidden" onClick={() => setOpen(!open)} aria-label="Toggle menu" aria-expanded={open}>
-          {open ? <X size={20} /> : <Menu size={20} />}
+        <button className="relative h-10 w-10 lg:hidden" onClick={() => setOpen(!open)} aria-label="Toggle menu" aria-expanded={open}>
+          <span className={`absolute left-2 right-2 h-px bg-paper transition-transform duration-500 ${open ? "top-5 rotate-45" : "top-4"}`} />
+          <span className={`absolute left-2 right-2 h-px bg-paper transition-transform duration-500 ${open ? "top-5 -rotate-45" : "top-6"}`} />
         </button>
       </div>
-      <motion.div className="h-px origin-left bg-signal/70" style={{ scaleX: progress }} />
+      <motion.div className="h-px origin-left bg-signal-bright/80" style={{ scaleX: progress }} />
       {open && (
-        <nav className="border-t border-ink-700 bg-ink-950 px-4 py-3 md:hidden" aria-label="Sections">
+        <nav className="shell pb-6 pt-2 lg:hidden" aria-label="Sections">
           {sections.slice(1).map((s) => (
-            <a key={s.id} href={`#${s.id}`} onClick={() => setOpen(false)} className="block py-2 text-paper-dim">
+            <a key={s.id} href={`#${s.id}`} onClick={() => setOpen(false)} className="display block py-2 text-3xl text-paper">
               {s.label}
             </a>
           ))}
-          <a href={getAssetPath(profile.resume)} target="_blank" rel="noreferrer" className="block py-2 text-signal">
+          <a href={getAssetPath(profile.resume)} target="_blank" rel="noreferrer" className="btn btn-primary mt-4">
             Resume (PDF)
           </a>
         </nav>

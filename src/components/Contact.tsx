@@ -1,63 +1,55 @@
-"use client";
-
-import { motion } from "framer-motion";
-import { FileText, Linkedin, Mail, MapPin } from "lucide-react";
+import { ArrowUpRight, Linkedin, Mail, MapPin } from "lucide-react";
+import type { CSSProperties } from "react";
 import { profile } from "@/lib/data";
 import { getAssetPath } from "@/utils";
 import GitHubLive from "./GitHubLive";
-import { Magnetic } from "./effects";
+import { Fade, Words } from "./motion";
 
 export default function Contact() {
   return (
-    <section id="contact" className="mx-auto max-w-page px-5 py-20 md:px-6 md:py-24">
-      <motion.div
-        initial={{ opacity: 0, y: 24 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-60px" }}
-        transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-        className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#4A413C] via-[#7A4A33] to-[#BB6C43] px-6 py-12 text-white shadow-xl shadow-walnut/20 md:px-12 md:py-16"
-      >
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 opacity-20"
-          style={{ backgroundImage: "radial-gradient(rgba(255,255,255,0.7) 1px, transparent 1px)", backgroundSize: "22px 22px" }}
-        />
-        <div className="relative grid gap-10 lg:grid-cols-[1.2fr_1fr] lg:items-center">
-          <div>
-            <p className="text-[13px] font-medium uppercase tracking-[0.18em] text-signal-100">Contact</p>
-            <h2 className="mt-3 text-3xl font-semibold leading-tight tracking-tight md:text-4xl">Let&apos;s build robots that navigate without GPS.</h2>
-            <p className="mt-4 max-w-lg text-[16px] leading-relaxed text-signal-50">
+    <section id="contact" className="border-t border-ink-700 py-[clamp(72px,10vw,160px)]">
+      <div className="shell">
+        <p className="label">
+          <span className="text-signal">06</span> — Contact
+        </p>
+        <h2 data-rv className="display mt-8 max-w-[14ch] text-[clamp(48px,7.4vw,132px)] leading-[0.98]" aria-label="Let's build robots that navigate without GPS.">
+          <Words text="Let's build robots that navigate" />{" "}
+          <span className="redact" style={{ "--d": "900ms" } as CSSProperties}>
+            <Words text="without GPS." d={250} className="italic text-signal" />
+            <span className="redact-bar" aria-hidden />
+          </span>
+        </h2>
+
+        <div className="mt-[clamp(48px,6vw,96px)] grid gap-12 lg:grid-cols-12">
+          <Fade className="lg:col-span-6">
+            <p className="max-w-[44ch] text-[clamp(16px,1.25vw,19px)] leading-relaxed text-paper-dim">
               I am looking for robotics, ROS 2 and UAV autonomy internships.
             </p>
-            <div className="mt-7 flex flex-wrap gap-3">
-              <Magnetic>
-                <a href={`mailto:${profile.email}`} className="inline-flex items-center gap-2 rounded-md bg-card px-5 py-2.5 text-sm font-semibold text-[#9A5330] shadow-sm transition-colors hover:bg-signal-50">
-                  <Mail size={16} /> Email me
-                </a>
-              </Magnetic>
-              <Magnetic>
-                <a href={getAssetPath(profile.resume)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-md border border-white/40 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-card/10">
-                  <FileText size={16} /> Resume
-                </a>
-              </Magnetic>
-              <Magnetic>
-                <a href={profile.linkedin} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-md border border-white/40 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-card/10">
-                  <Linkedin size={16} /> LinkedIn
-                </a>
-              </Magnetic>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a href={`mailto:${profile.email}`} className="btn btn-primary">
+                <Mail size={16} /> Email me
+              </a>
+              <a href={getAssetPath(profile.resume)} target="_blank" rel="noreferrer" className="btn">
+                Resume <ArrowUpRight size={16} />
+              </a>
+              <a href={profile.linkedin} target="_blank" rel="noreferrer" className="btn">
+                <Linkedin size={16} /> LinkedIn
+              </a>
             </div>
-            <p className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-1 text-[14px] text-signal-100">
-              <span>{profile.email}</span>
-              <span className="flex items-center gap-1">
-                <MapPin size={14} /> {profile.location}
+            <p className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[13px] text-paper-mute">
+              <a href={`mailto:${profile.email}`} className="ulink hover:text-paper">
+                {profile.email}
+              </a>
+              <span className="flex items-center gap-1.5">
+                <MapPin size={13} /> {profile.location}
               </span>
             </p>
-          </div>
-          <div className="rounded-2xl bg-card text-paper shadow-lg">
+          </Fade>
+          <Fade d={150} className="lg:col-span-6">
             <GitHubLive />
-          </div>
+          </Fade>
         </div>
-      </motion.div>
+      </div>
     </section>
   );
 }

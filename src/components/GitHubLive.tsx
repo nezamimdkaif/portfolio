@@ -9,7 +9,7 @@ type Repo = { name: string; description: string | null; html_url: string; langua
 const FALLBACK: Repo[] = [
   {
     name: "portfolio",
-    description: "This website: Next.js, TypeScript, Three.js",
+    description: "This website: Next.js, TypeScript",
     html_url: "https://github.com/nezamimdkaif/portfolio",
     language: "TypeScript",
     pushed_at: "2026-11-21T00:00:00Z",
@@ -49,7 +49,7 @@ export default function GitHubLive() {
           <span className="font-mono text-xs">github.com/{profile.githubUser}</span>
         </div>
         <span className="flex items-center gap-2 font-mono text-[11.5px] text-paper-mute">
-          <span className="h-1.5 w-1.5 rounded-full bg-mint" /> live
+          <span className="h-1.5 w-1.5 rounded-full bg-signal" /> live
         </span>
       </div>
       <div className="mt-4 divide-y divide-ink-700">

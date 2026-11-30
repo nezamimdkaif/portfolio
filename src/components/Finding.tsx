@@ -40,30 +40,28 @@ export default function Finding() {
   const onWidth = useTransform(bars, (x) => `${(loopClosure.avgOn / max) * 100 * x}%`);
 
   return (
-    <section id="finding" ref={ref} className="relative h-[300vh]">
+    <section id="finding" ref={ref} className="relative mt-[clamp(40px,6vw,96px)] h-[300vh] border-y border-ink-700 bg-ink-900">
       <div className="sticky top-0 flex h-screen items-center overflow-hidden pt-14">
-        <div className="mx-auto grid w-full max-w-page items-center gap-10 px-4 md:px-6 gap-y-5 lg:grid-cols-2">
+        <div className="shell grid items-center gap-10 gap-y-5 lg:grid-cols-2">
           <div>
-            <div className="label mb-3 flex items-center gap-3">
-              <span className="text-signal">02</span>
-              <span className="h-px w-10 bg-ink-600" />
-              <span>Research finding</span>
-            </div>
+            <p className="label mb-5">
+              <span className="text-signal">02</span> — Research finding
+            </p>
             <div className="mb-6 flex gap-2">
               {STEPS.map((s, i) => (
-                <span key={s.k} className={`h-1 flex-1 rounded-full transition-colors duration-500 ${i <= step ? "bg-signal" : "bg-ink-700"}`} />
+                <span key={s.k} className={`h-1 flex-1 rounded-full transition-colors duration-500 ${i <= step ? "bg-signal-bright" : "bg-ink-700"}`} />
               ))}
             </div>
             <motion.div key={step} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45 }}>
-              <p className="font-mono text-xs text-paper-mute">{STEPS[step].k}</p>
-              <h2 className="mt-2 text-2xl font-light leading-snug text-paper md:text-4xl">{STEPS[step].t}</h2>
+              <p className="label text-signal">{STEPS[step].k}</p>
+              <h2 className="display mt-3 text-[clamp(28px,3.4vw,54px)] leading-[1.08]">{STEPS[step].t}</h2>
               <p className="mt-3 max-w-lg text-sm leading-relaxed text-paper-dim md:mt-4 md:text-base">{STEPS[step].d}</p>
             </motion.div>
 
             <motion.div style={{ opacity: bars }} className="mt-5 max-w-lg space-y-3 md:mt-8">
               {[
-                { label: "Loop closure OFF", v: loopClosure.avgOff, runs: loopClosure.runs.map((r) => r.off), color: "bg-mint", w: offWidth },
-                { label: "Loop closure ON", v: loopClosure.avgOn, runs: loopClosure.runs.map((r) => r.on), color: "bg-signal", w: onWidth },
+                { label: "Loop closure OFF", v: loopClosure.avgOff, runs: loopClosure.runs.map((r) => r.off), color: "bg-paper-mute", w: offWidth },
+                { label: "Loop closure ON", v: loopClosure.avgOn, runs: loopClosure.runs.map((r) => r.on), color: "bg-signal-bright", w: onWidth },
               ].map((b) => (
                 <div key={b.label}>
                   <div className="mb-1 flex justify-between font-mono text-[12.5px] text-paper-mute">
@@ -88,7 +86,7 @@ export default function Finding() {
           </div>
 
           <div className="relative">
-            <div className="panel blueprint relative mx-auto aspect-square w-[min(15rem,55vw)] overflow-hidden p-6 lg:w-full lg:max-w-md">
+            <div className="relative mx-auto aspect-square w-[min(15rem,55vw)] overflow-hidden rounded-[10px] bg-[#EBEFEE] p-6 lg:w-full lg:max-w-md">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <motion.img style={{ opacity: offOpacity }} src={getAssetPath("/img/lc-off.png")} alt="SLAM map with loop closure off: straight, square walls" className="absolute inset-6 h-[calc(100%-3rem)] w-[calc(100%-3rem)] object-contain [image-rendering:pixelated]" />
               {/* eslint-disable-next-line @next/next/no-img-element */}

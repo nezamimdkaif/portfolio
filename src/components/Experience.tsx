@@ -3,57 +3,67 @@
 import { motion, useScroll } from "framer-motion";
 import { useRef } from "react";
 import { experience } from "@/lib/data";
-import { Reveal, SectionHead } from "./ui";
-import { getAssetPath } from "@/utils";
+import { Fade, Photo, RiseHeading } from "./motion";
 
 export default function Experience() {
   const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 75%", "end 60%"] });
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 70%", "end 60%"] });
 
   return (
-    <section id="work" className="mx-auto max-w-page px-5 py-20 md:px-6 md:py-24">
-      <SectionHead index="03" title="Experience" heading="Where I have worked" />
-      <div ref={ref} className="relative ml-2 md:ml-4">
-        <div className="absolute left-0 top-2 h-full w-0.5 rounded bg-ink-700" />
-        <motion.div className="absolute left-0 top-2 h-full w-0.5 origin-top rounded bg-signal" style={{ scaleY: scrollYProgress }} />
-        <div className="space-y-8">
+    <section id="work" className="shell pb-[clamp(56px,8vw,130px)]">
+      <div className="grid grid-cols-12 gap-x-4 gap-y-6">
+        <p className="label col-span-12">
+          <span className="text-signal">03</span> — Experience
+        </p>
+        <RiseHeading text="Where I have worked." className="display col-span-12 text-[clamp(44px,6vw,104px)]" />
+      </div>
+
+      <div ref={ref} className="relative mt-[clamp(48px,6vw,96px)]">
+        {/* progress line that fills as you scroll */}
+        <div className="absolute bottom-0 left-0 top-0 hidden w-px bg-ink-700 lg:block" />
+        <motion.div className="absolute left-0 top-0 hidden h-full w-px origin-top bg-signal-bright lg:block" style={{ scaleY: scrollYProgress }} />
+
+        <div className="space-y-[clamp(64px,8vw,120px)]">
           {experience.map((e) => (
-            <Reveal key={e.role}>
-              <article className="relative pl-8 md:pl-10">
-                <span className="absolute -left-[7px] top-6 h-4 w-4 rounded-full border-[3px] border-card bg-signal shadow ring-1 ring-signal-200" />
-                <div className="frame rounded-md border border-ink-700 bg-card p-6 shadow-sm transition-shadow hover:shadow-md">
-                  <div className="flex flex-col gap-1 md:flex-row md:items-start md:justify-between">
-                    <div>
-                      <h3 className="text-lg font-semibold text-paper">{e.role}</h3>
-                      <p className="text-[15px] text-paper-dim">{e.org}</p>
-                    </div>
-                    <span className="mt-1 shrink-0 rounded-sm bg-ink-800 px-3 py-1 font-mono text-[12.5px] text-paper-dim md:mt-0">{e.period}</span>
-                  </div>
-                  {e.note && <p className="mt-2 text-[14px] italic text-paper-mute">{e.note}</p>}
-                  <ul className="mt-4 space-y-2 text-[15px] leading-relaxed text-paper-dim">
-                    {e.points.map((p) => (
-                      <li key={p} className="flex gap-2.5">
-                        <span className="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-signal" />
-                        <span>{p}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  <div className="mt-4 flex flex-wrap gap-1.5">
-                    {e.tags.map((t) => (
-                      <span key={t} className="rounded-sm border border-ink-700 bg-ink-900 px-2 py-0.5 font-mono text-[11.5px] text-paper-dim">
-                        {t}
-                      </span>
-                    ))}
-                  </div>
-                  {e.photo && (
-                    <figure className="mt-5">
-                      <img src={getAssetPath(e.photo.src)} alt={e.photo.alt} loading="lazy" decoding="async" className="w-full max-w-xl rounded-md border border-ink-700 object-cover" />
-                      <figcaption className="mt-2 text-[13px] text-paper-mute">{e.photo.caption}</figcaption>
-                    </figure>
-                  )}
+            <article key={e.role} className="grid grid-cols-12 gap-x-6 gap-y-6 lg:pl-10">
+              <div className="col-span-12 lg:col-span-4">
+                <div className="lg:sticky lg:top-[calc(var(--nav-h)+6vh)]">
+                  <Fade>
+                    <p className="font-mono text-[13px] text-signal">{e.period}</p>
+                    <p className="mt-2 text-[15px] leading-snug text-paper-dim">{e.org}</p>
+                  </Fade>
                 </div>
-              </article>
-            </Reveal>
+              </div>
+              <div className="col-span-12 lg:col-span-8">
+                <RiseHeading as="h3" text={e.role} className="display text-[clamp(28px,2.8vw,46px)] leading-[1.08]" />
+                {e.note && (
+                  <Fade d={150} as="p" className="mt-3 text-[14px] italic text-paper-mute">
+                    {e.note}
+                  </Fade>
+                )}
+                <ul className="mt-6 space-y-3">
+                  {e.points.map((pt, k) => (
+                    <Fade key={pt} as="li" d={200 + k * 70} className="flex gap-3 text-[15.5px] leading-relaxed text-paper-dim">
+                      <span className="mt-[12px] h-px w-4 shrink-0 bg-signal" />
+                      <span>{pt}</span>
+                    </Fade>
+                  ))}
+                </ul>
+                <Fade d={300} className="mt-6 flex flex-wrap gap-1.5">
+                  {e.tags.map((t) => (
+                    <span key={t} className="tag">
+                      {t}
+                    </span>
+                  ))}
+                </Fade>
+                {e.photo && (
+                  <figure className="mt-10">
+                    <Photo m={{ kind: "image", src: e.photo.src, alt: e.photo.alt }} className="aspect-[16/7]" shift={40} />
+                    <figcaption className="mt-3 font-mono text-[12px] text-paper-mute">{e.photo.caption}</figcaption>
+                  </figure>
+                )}
+              </div>
+            </article>
           ))}
         </div>
       </div>

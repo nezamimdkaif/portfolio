@@ -115,6 +115,7 @@ export const projects: Project[] = [
     ],
     tags: ["ROS 2 Humble", "Cartographer", "MAVROS", "RPLIDAR", "Raspberry Pi 4"],
     media: [
+      { kind: "image", src: "/img/airmouse-drone.jpg", alt: "The AirMouse quadcopter with a 2D LiDAR mounted on top", caption: "The AirMouse drone, 2D LiDAR on top" },
       { kind: "video", src: "/video/real-map-building.mp4", alt: "RViz view of the map being built on the real drone", caption: "Map building live in RViz (8x speed)" },
       { kind: "image", src: "/img/real-map-final.jpg", alt: "Final 2D occupancy map of a room and corridor", caption: "Final map: room and corridor" },
       { kind: "image", src: "/img/real-map-top.jpg", alt: "Final map seen from above", caption: "Final map from above" },
@@ -137,6 +138,8 @@ export const projects: Project[] = [
       { kind: "video", src: "/video/flight-test-track-1.mp4", poster: "/img/flight-test-track-1-poster.jpg", alt: "Multirotor taking off and flying at the stadium track", caption: "Flight test at the track" },
       { kind: "video", src: "/video/flight-test-high-alt.mp4", poster: "/img/flight-test-high-alt-poster.jpg", alt: "Multirotor flying at height", caption: "Flight test at height" },
       { kind: "video", src: "/video/flight-test-field.mp4", poster: "/img/flight-test-field-poster.jpg", alt: "Multirotor flights on an open field", caption: "Field flight tests" },
+      { kind: "image", src: "/img/quad-build-wiring.jpg", alt: "Quadcopter frame seen from above with flight controller and wiring installed", caption: "Quad build: flight controller and wiring" },
+      { kind: "image", src: "/img/quad-build-parts.jpg", alt: "Frame, ESCs, battery and radio transmitter laid out before assembly", caption: "Parts laid out before assembly" },
     ],
     links: [],
   },
@@ -189,7 +192,9 @@ export const projects: Project[] = [
     ],
     tags: ["ROS 2 Jazzy", "Gazebo Harmonic", "Cartographer", "FastAPI", "RViz"],
     media: [
+      { kind: "video", src: "/video/sim-demo.mp4", poster: "/img/sim-demo-poster.jpg", alt: "Simulator demo: phone joystick, web dashboard, Gazebo and RViz side by side", caption: "Demo: phone joystick, dashboard, Gazebo and RViz" },
       { kind: "image", src: "/img/sim-cover_maze.jpg", alt: "Seed-42 maze in Gazebo", caption: "Seed-42 maze in Gazebo Harmonic" },
+      { kind: "image", src: "/img/sim-gazebo_chase_view.jpg", alt: "Chase camera view of the simulated drone in the Gazebo maze", caption: "Chase view in Gazebo" },
       { kind: "image", src: "/img/sim-rviz_midflight.jpg", alt: "RViz showing map, trajectory and ground truth", caption: "RViz: map, SLAM trajectory and ground truth" },
       { kind: "image", src: "/img/sim-dashboard_grid.jpg", alt: "Web dashboard with live map", caption: "Web dashboard with 1 m grid" },
     ],
