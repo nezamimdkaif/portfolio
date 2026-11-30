@@ -51,6 +51,7 @@ export const experience: Experience[] = [
     period: "Sep 2026 - Present",
     note: "Indoor GPS-denied search and mapping drone",
     points: [
+      "Researched and selected the full AirMouse stack myself from datasheets: autopilot and firmware (Pixhawk 6C, ArduPilot), companion computer (Jetson Orin Nano), sensors (2D LiDAR, optical flow, rangefinder) and motors.",
       "Building the GPS-denied indoor mapping pipeline with ROS 2 and Google Cartographer 2D LiDAR SLAM.",
       "Integrated an RPLIDAR A2M12 and a Pixhawk 6C on a Raspberry Pi 4 (Ubuntu, ROS 2 Humble); streamed flight-controller IMU data at 50 Hz over MAVLink (MAVROS, UART 921600 baud).",
       "Fixed drone-to-laptop ROS 2 communication over WiFi, where DDS multicast discovery was blocked, with Fast DDS unicast peers; live scans in RViz at about 12 Hz.",
