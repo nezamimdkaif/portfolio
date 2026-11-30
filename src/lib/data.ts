@@ -18,7 +18,7 @@ export const availability = "Open to robotics internships · Summer 2027";
 
 export const stats = [
   { value: "0.10 m", label: "SLAM error in my loop-closure study" },
-  { value: "19+", label: "UAV flight logs analysed" },
+  { value: "12", label: "UAV flight logs analysed" },
   { value: "50 Hz", label: "IMU streamed over MAVLink" },
   { value: "56 pp", label: "internship report written" },
 ];
@@ -63,11 +63,11 @@ export const experience: Experience[] = [
     period: "May 2026 - Jul 2026",
     note: "Guide: Prof. Ravi Kumar Gangwar | Project Leader: Dr. Mohd Aijaz Siddiqui. Extended by six months.",
     points: [
-      "Analysed 19+ ArduPilot/PX4 flight logs from 2 multirotors with pymavlink, NumPy and Matplotlib; GPS/compass inconsistency was the most frequent anomaly (26 events across 7 logs); vibration peaked at 62.7 m/s² against a ~30 m/s² limit.",
+      "Reviewed 12 ArduCopter DataFlash logs in Mission Planner and MAVExplorer; GPS/compass inconsistency recurred across flights. Root-caused a payload-test crash (S500 quad, 950 g payload): true loss of control (roll 47°, pitch −38°), vibration up to ~42 m/s² vs ≤21 baseline; ruled out pilot input, throttle and altitude faults.",
       "Designed a GPS-independent precision landing system: nested OpenCV ArUco markers (0.2 - 15 m) on a Raspberry Pi 4, with Python ROS 2 nodes commanding a Cube Orange over MAVROS. Verified in simulation.",
       "Built a fixed-wing VTOL prototype from scratch in a 3-member team through 3D-printing design-print-test cycles.",
     ],
-    tags: ["pymavlink", "OpenCV", "ArUco", "MAVROS", "PX4 SITL"],
+    tags: ["MAVExplorer", "OpenCV", "ArUco", "MAVROS", "PX4 SITL"],
   },
   {
     role: "ISRO IRoC-U 2026, reached the elimination round",
@@ -145,11 +145,11 @@ export const projects: Project[] = [
     summary:
       "Explained crashes and erratic motors on lab multirotors by reading their DataFlash logs, then reconstructed and animated the flight paths.",
     points: [
-      "19+ logs from 2 airframes, read with pymavlink, cross-checked in MAVExplorer and Mission Planner.",
-      "GPS/compass inconsistency was the most frequent anomaly: 26 events across 7 logs.",
-      "In one log vibration crossed the ~30 m/s² limit at 10 points, peaking at 62.7 m/s².",
+      "12 ArduCopter DataFlash logs reviewed in Mission Planner and MAVExplorer; GPS/compass inconsistency recurred across flights.",
+      "Root-caused a payload-test crash (S500 quad, 950 g payload): roll 47°, pitch −38°, a true loss of control.",
+      "Vibration up to ~42 m/s² vs ≤21 baseline; pilot input, throttle and altitude ruled out as direct causes.",
     ],
-    tags: ["Python", "pymavlink", "NumPy", "Matplotlib", "OpenCV"],
+    tags: ["Mission Planner", "MAVExplorer", "Python", "Matplotlib", "OpenCV"],
     media: [
       { kind: "video", src: "/video/flight-path-reconstruction.mp4", alt: "Animated flight path reconstructed from a log", caption: "Flight path reconstructed from a DataFlash log" },
     ],
