@@ -1,13 +1,14 @@
 import { ArrowDown, ArrowUpRight, Github, Linkedin, Mail } from "lucide-react";
-import type { CSSProperties } from "react";
 import { availability, profile } from "@/lib/data";
 import { getAssetPath } from "@/utils";
-import { Fade, Photo, Words } from "./motion";
+import { Fade, Words } from "./motion";
+import HeroBg from "./HeroBg";
 
 export default function Hero() {
   return (
-    <section id="top" className="relative overflow-hidden pt-[var(--nav-h)] lg:flex lg:min-h-[100svh] lg:items-center">
-      <div className="shell relative z-10 pt-10 sm:pt-14 lg:pt-0">
+    <section id="top" className="relative flex min-h-[100svh] items-end overflow-hidden pt-[var(--nav-h)] lg:items-center">
+      <HeroBg />
+      <div className="shell relative z-10 pb-24 lg:pb-0">
         <div className="flex flex-col gap-8 lg:max-w-[46vw]">
           <Fade className="label flex">
             <span className="flex items-center gap-2 whitespace-nowrap text-[11px] tracking-[0.1em] text-signal sm:text-[12px] sm:tracking-[0.16em]">
@@ -26,7 +27,7 @@ export default function Hero() {
           </h1>
 
           <Fade d={700} className="max-w-[560px]">
-            <p className="text-[clamp(17px,1.35vw,21px)] leading-relaxed text-paper-dim">
+            <p className="text-[clamp(17px,1.35vw,21px)] leading-relaxed text-paper/80">
               Drone builds, flight testing and LiDAR mapping at the <span className="text-paper">Drone Electronics Laboratory, IIT (ISM) Dhanbad</span>.
               B.Tech ECE, BIT Sindri.
             </p>
@@ -61,26 +62,7 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* real footage: hexacopter take-off from a lab flight test */}
-      <figure className="relative mx-[var(--gutter)] mt-12 lg:absolute lg:right-[var(--gutter)] lg:top-1/2 lg:mx-0 lg:mt-0 lg:w-[min(36vw,520px)] lg:-translate-y-[46%]">
-        <Photo
-          eager
-          shift={30}
-          d={300}
-          className="aspect-[4/5] overflow-hidden rounded-[14px]"
-          m={{
-            kind: "video",
-            src: "/video/hexacopter-takeoff.mp4",
-            poster: "/img/hexacopter-takeoff-poster.jpg",
-            alt: "Hexacopter spinning up and taking off during a flight test",
-          }}
-        />
-        <figcaption data-rv className="rv-fade label mt-3" style={{ "--d": "1200ms" } as CSSProperties}>
-          Hexacopter take-off · flight test
-        </figcaption>
-      </figure>
-
-      <a href="#field" className="absolute bottom-6 left-[var(--gutter)] hidden items-center gap-3 lg:flex" aria-label="Scroll down">
+      <a href="#projects" className="absolute bottom-6 left-[var(--gutter)] z-10 hidden items-center gap-3 lg:flex" aria-label="Scroll down">
         <span className="relative block h-10 w-px overflow-hidden bg-ink-700">
           <span className="cue absolute inset-0 bg-paper" />
         </span>

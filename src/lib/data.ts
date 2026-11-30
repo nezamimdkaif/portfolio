@@ -187,7 +187,7 @@ export const projects: Project[] = [
     ],
     tags: ["ROS 2 Humble", "Cartographer", "MAVROS", "RPLIDAR", "Raspberry Pi 4"],
     media: [
-      { kind: "image", src: "/img/airmouse-drone.jpg", alt: "The AirMouse quadcopter with a 2D LiDAR mounted on top", caption: "The AirMouse drone, 2D LiDAR on top" },
+      { kind: "image", src: "/img/airmouse-drone.jpg", alt: "The AirMouse drone", caption: "AirMouse" },
       { kind: "video", src: "/video/real-map-building.mp4", alt: "RViz view of the map being built on the real drone", caption: "Map building live in RViz (8x speed)" },
       { kind: "image", src: "/img/real-map-final.jpg", alt: "Final 2D occupancy map of a room and corridor", caption: "Final map: room and corridor" },
       { kind: "image", src: "/img/real-map-top.jpg", alt: "Final map seen from above", caption: "Final map from above" },
@@ -248,7 +248,6 @@ export const projects: Project[] = [
       { kind: "image", src: "/img/workshop-welcome.jpg", alt: "Welcome slide of the Drone Workshop, Department of Electronics Engineering, IIT (ISM) Dhanbad", caption: "Workshop welcome slide" },
       { kind: "image", src: "/img/workshop-handson-1.jpg", alt: "Participants assembling a drone at a lab table", caption: "Hands-on assembly" },
       { kind: "image", src: "/img/workshop-handson-2.jpg", alt: "Guiding participants during drone assembly", caption: "Guiding a group" },
-      { kind: "image", src: "/img/multirotor-team.jpg", alt: "Team holding the workshop drones outdoors", caption: "With the workshop drones" },
       { kind: "image", src: "/img/workshop-class.jpg", alt: "Workshop hall with participants", caption: "Workshop hall" },
     ],
     links: [],
