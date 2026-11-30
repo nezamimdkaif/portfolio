@@ -25,13 +25,13 @@ const plexSerif = IBM_Plex_Serif({
 });
 
 export const metadata: Metadata = {
-  title: "Md Kaif Nezami | UAV Systems Engineering",
+  title: "Md Kaif Nezami | Portfolio",
   description:
     "Md Kaif Nezami builds, integrates and flight-tests drones at the Drone Electronics Laboratory, IIT (ISM) Dhanbad: multirotor and VTOL builds, flight-log analysis, and indoor LiDAR mapping with ROS 2. B.Tech ECE, BIT Sindri.",
   authors: [{ name: "Md Kaif Nezami" }],
   keywords: ["Md Kaif Nezami", "ROS 2", "SLAM", "Cartographer", "UAV", "drone", "robotics", "Python", "Gazebo", "PX4", "ArduPilot"],
   openGraph: {
-    title: "Md Kaif Nezami | UAV Systems Engineering",
+    title: "Md Kaif Nezami | Portfolio",
     description: "Drone builds, flight testing, flight-log analysis and LiDAR mapping with ROS 2.",
     type: "website",
   },

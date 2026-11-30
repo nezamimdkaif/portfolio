@@ -2,7 +2,6 @@
 
 export const profile = {
   name: "Md Kaif Nezami",
-  role: "UAV Systems Engineering",
   tagline: "I build, wire and flight-test drones.",
   intro:
     "Third-year Electronics and Communication Engineering undergraduate at BIT Sindri (B.Tech, 2024–2028) and Project Intern at the Drone Electronics Laboratory, IIT (ISM) Dhanbad. I select parts, integrate and flight-test multirotors and a VTOL, analyse flight logs, and am now working on indoor LiDAR mapping with ROS 2 for the AirMouse drone.",

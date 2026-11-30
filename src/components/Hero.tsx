@@ -9,9 +9,7 @@ export default function Hero() {
     <section id="top" className="relative overflow-hidden pt-[var(--nav-h)] lg:flex lg:min-h-[100svh] lg:items-center">
       <div className="shell relative z-10 pt-10 sm:pt-14 lg:pt-0">
         <div className="flex flex-col gap-8 lg:max-w-[46vw]">
-          <Fade className="label flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-3">
-            <span className="text-paper">{profile.role}</span>
-            <span className="hidden h-px w-8 bg-ink-600 sm:block" />
+          <Fade className="label flex">
             <span className="flex items-center gap-2 whitespace-nowrap text-[11px] tracking-[0.1em] text-signal sm:text-[12px] sm:tracking-[0.16em]">
               <span className="h-1.5 w-1.5 rounded-full bg-signal" />
               {availability}
