@@ -49,7 +49,7 @@ function Card({ p, i }: { p: Project; i: number }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-60px" }}
       transition={{ duration: 0.6, delay: (i % 2) * 0.1, ease: [0.22, 1, 0.36, 1] }}
-      className="group flex flex-col overflow-hidden rounded-2xl border border-ink-700 bg-card shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-signal-200 hover:shadow-xl hover:shadow-walnut/[0.08]"
+      className="group flex flex-col frame overflow-hidden rounded-md border border-ink-700 bg-card shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-signal-200 hover:shadow-xl hover:shadow-walnut/[0.08]"
     >
       <Tilt>
         <div
@@ -65,7 +65,7 @@ function Card({ p, i }: { p: Project; i: number }) {
           <div key={m.src} className="h-full w-full transition-transform duration-500 group-hover:scale-[1.03]">
             <MediaView m={m} />
           </div>
-          <span className="absolute left-3 top-3 rounded-full bg-card/90 px-2.5 py-1 text-[12px] font-medium text-paper shadow-sm backdrop-blur">{p.kicker}</span>
+          <span className="absolute left-3 top-3 rounded-sm bg-card/90 px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.12em] text-paper shadow-sm backdrop-blur">{p.kicker}</span>
           {m.caption && (
             <span className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent px-3 pb-8 pt-8 text-[12.5px] font-medium text-white">
               {m.caption}
@@ -117,7 +117,7 @@ function Card({ p, i }: { p: Project; i: number }) {
         </ul>
         <div className="mt-5 flex flex-wrap gap-1.5">
           {p.tags.map((t) => (
-            <span key={t} className="rounded-md bg-signal-50 px-2 py-0.5 text-[12px] font-medium text-signal-700">
+            <span key={t} className="rounded-sm border border-signal-100 bg-signal-50 px-2 py-0.5 font-mono text-[11.5px] text-signal-700">
               {t}
             </span>
           ))}

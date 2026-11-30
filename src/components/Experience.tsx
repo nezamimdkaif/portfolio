@@ -21,13 +21,13 @@ export default function Experience() {
             <Reveal key={e.role}>
               <article className="relative pl-8 md:pl-10">
                 <span className="absolute -left-[7px] top-6 h-4 w-4 rounded-full border-[3px] border-card bg-signal shadow ring-1 ring-signal-200" />
-                <div className="rounded-2xl border border-ink-700 bg-card p-6 shadow-sm transition-shadow hover:shadow-md">
+                <div className="frame rounded-md border border-ink-700 bg-card p-6 shadow-sm transition-shadow hover:shadow-md">
                   <div className="flex flex-col gap-1 md:flex-row md:items-start md:justify-between">
                     <div>
                       <h3 className="text-lg font-semibold text-paper">{e.role}</h3>
                       <p className="text-[15px] text-paper-dim">{e.org}</p>
                     </div>
-                    <span className="mt-1 shrink-0 rounded-full bg-ink-800 px-3 py-1 font-mono text-[12.5px] text-paper-dim md:mt-0">{e.period}</span>
+                    <span className="mt-1 shrink-0 rounded-sm bg-ink-800 px-3 py-1 font-mono text-[12.5px] text-paper-dim md:mt-0">{e.period}</span>
                   </div>
                   {e.note && <p className="mt-2 text-[14px] italic text-paper-mute">{e.note}</p>}
                   <ul className="mt-4 space-y-2 text-[15px] leading-relaxed text-paper-dim">
@@ -40,14 +40,14 @@ export default function Experience() {
                   </ul>
                   <div className="mt-4 flex flex-wrap gap-1.5">
                     {e.tags.map((t) => (
-                      <span key={t} className="rounded-md bg-ink-800 px-2 py-0.5 text-[12px] font-medium text-paper-dim">
+                      <span key={t} className="rounded-sm border border-ink-700 bg-ink-900 px-2 py-0.5 font-mono text-[11.5px] text-paper-dim">
                         {t}
                       </span>
                     ))}
                   </div>
                   {e.photo && (
                     <figure className="mt-5">
-                      <img src={getAssetPath(e.photo.src)} alt={e.photo.alt} loading="lazy" decoding="async" className="w-full max-w-xl rounded-xl border border-ink-700 object-cover" />
+                      <img src={getAssetPath(e.photo.src)} alt={e.photo.alt} loading="lazy" decoding="async" className="w-full max-w-xl rounded-md border border-ink-700 object-cover" />
                       <figcaption className="mt-2 text-[13px] text-paper-mute">{e.photo.caption}</figcaption>
                     </figure>
                   )}

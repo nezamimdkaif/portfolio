@@ -94,6 +94,7 @@ export default function Hero() {
             </div>
             <p className="mt-4 flex items-center gap-1.5 text-[13px] text-paper-mute">
               <MapPin size={14} /> {profile.location}
+              <span className="ml-2 font-mono text-[12px] tracking-wide text-paper-mute/80">23.80° N, 86.43° E</span>
             </p>
           </motion.div>
 
@@ -105,9 +106,12 @@ export default function Hero() {
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.35 + i * 0.08, ease }}
-                className="rounded-xl border border-ink-700 bg-card/80 px-4 py-3 shadow-sm backdrop-blur"
+                className="frame rounded-md border border-ink-700 bg-card/85 px-4 py-3 shadow-sm backdrop-blur"
               >
-                <div className="text-xl font-semibold tracking-tight text-paper">{s.value}</div>
+                <div className="flex items-center gap-1.5 font-mono text-[10.5px] uppercase tracking-[0.14em] text-signal">
+                  <span className="h-1.5 w-1.5 rounded-full bg-signal-bright" /> CH{String(i + 1).padStart(2, "0")}
+                </div>
+                <div className="mt-1 font-mono text-xl font-semibold tracking-tight text-paper">{s.value}</div>
                 <div className="mt-0.5 text-[12px] leading-snug text-paper-mute">{s.label}</div>
               </motion.div>
             ))}
@@ -124,7 +128,7 @@ export default function Hero() {
       {/* latest updates */}
       <div className="mx-auto max-w-page px-5 pb-6 md:px-6">
         <h2 className="label mb-3">Latest</h2>
-        <ul className="divide-y divide-ink-700 rounded-xl border border-ink-700 bg-card shadow-sm">
+        <ul className="frame divide-y divide-ink-700 rounded-md border border-ink-700 bg-card shadow-sm">
           {news.slice(0, 5).map((n, i) => (
             <motion.li
               key={n.text}

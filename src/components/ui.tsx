@@ -21,8 +21,8 @@ export function SectionHead({ index, title, heading, lead }: { index: string; ti
   return (
     <Reveal className="mb-10 md:mb-12">
       <div className="label mb-3 flex items-center gap-3">
-        <span className="text-signal">{index}</span>
-        <motion.span className="h-px bg-signal/70" initial={{ width: 0 }} whileInView={{ width: 40 }} viewport={{ once: true }} transition={{ duration: 0.8, delay: 0.2 }} />
+        <span className="text-signal">{index} /</span>
+        <motion.span className="ruler" initial={{ width: 0 }} whileInView={{ width: 81 }} viewport={{ once: true }} transition={{ duration: 0.8, delay: 0.2 }} />
         <span>{title}</span>
       </div>
       {heading && <h2 className="text-3xl font-semibold tracking-tight text-paper md:text-4xl">{heading}</h2>}

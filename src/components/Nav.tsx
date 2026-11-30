@@ -24,12 +24,13 @@ export default function Nav() {
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-ink-700/60 bg-ink-950/80 backdrop-blur-md">
       <div className="mx-auto flex h-14 max-w-page items-center justify-between px-4 md:px-6">
-        <a href="#top" className="text-sm font-medium tracking-wide text-paper">
+        <a href="#top" className="flex items-center gap-2 text-sm font-medium tracking-wide text-paper">
+          <span className="flex h-7 w-7 items-center justify-center rounded-sm border border-signal font-mono text-[11px] font-semibold text-signal">MK</span>
           {profile.name}
         </a>
         <nav className="hidden items-center gap-6 md:flex" aria-label="Sections">
           {sections.slice(1).map((s) => (
-            <a key={s.id} href={`#${s.id}`} className={`text-sm transition-colors ${active === s.id ? "text-signal" : "text-paper-dim hover:text-paper"}`}>
+            <a key={s.id} href={`#${s.id}`} className={`font-mono text-[12.5px] uppercase tracking-[0.1em] transition-colors ${active === s.id ? "text-signal" : "text-paper-dim hover:text-paper"}`}>
               {s.label}
             </a>
           ))}

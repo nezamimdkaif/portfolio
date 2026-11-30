@@ -136,7 +136,6 @@ export const projects: Project[] = [
       { kind: "video", src: "/video/flight-test-track-1.mp4", poster: "/img/flight-test-track-1-poster.jpg", alt: "Multirotor taking off and flying at the stadium track", caption: "Flight test at the track" },
       { kind: "video", src: "/video/flight-test-high-alt.mp4", poster: "/img/flight-test-high-alt-poster.jpg", alt: "Multirotor flying at height", caption: "Flight test at height" },
       { kind: "video", src: "/video/flight-test-field.mp4", poster: "/img/flight-test-field-poster.jpg", alt: "Multirotor flights on an open field", caption: "Field flight tests" },
-      { kind: "image", src: "/img/micro-fpv.jpg", alt: "Micro FPV drone with ducted propellers held in hand", caption: "Micro FPV build" },
     ],
     links: [],
   },
@@ -156,6 +155,23 @@ export const projects: Project[] = [
       { kind: "video", src: "/video/vtol-night-flight-test.mp4", poster: "/img/vtol-night-flight-test-poster.jpg", alt: "Fixed-wing hybrid VTOL taking off and flying in a night test", caption: "VTOL night flight test" },
       { kind: "image", src: "/img/vtol-airframe.jpg", alt: "The fixed-wing hybrid VTOL airframe on the lab bench", caption: "The VTOL airframe" },
       { kind: "image", src: "/img/vtol-team.jpg", alt: "Team holding the fixed-wing hybrid VTOL prototype", caption: "The VTOL prototype with the team" },
+    ],
+    links: [],
+  },
+  {
+    id: "lab",
+    title: "Drone Electronics Laboratory",
+    kicker: "Lab hardware · IIT (ISM) Dhanbad",
+    summary:
+      "The drones and hardware I build, fly and work with every day at the Drone Electronics Laboratory, IIT (ISM) Dhanbad.",
+    points: [
+      "Mini whoop (micro FPV) with ducted propellers, built and flown indoors.",
+      "Flight controllers and links: Pixhawk 6C, Cube Orange, Herelink, SIYI A8 gimbal camera.",
+      "Companion computers and sensors: Raspberry Pi 4 / 5, Jetson Orin Nano, RPLIDAR A2M12, optical flow, rangefinder.",
+    ],
+    tags: ["Mini whoop", "Pixhawk 6C", "Cube Orange", "Herelink", "Jetson Orin Nano"],
+    media: [
+      { kind: "image", src: "/img/micro-fpv.jpg", alt: "Mini whoop micro FPV drone with ducted propellers held in hand", caption: "Mini whoop (micro FPV)" },
     ],
     links: [],
   },
