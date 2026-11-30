@@ -19,8 +19,8 @@ export default function Experience() {
           {experience.map((e) => (
             <Reveal key={e.role}>
               <article className="relative pl-8 md:pl-10">
-                <span className="absolute -left-[7px] top-6 h-4 w-4 rounded-full border-[3px] border-white bg-signal shadow ring-1 ring-blue-200" />
-                <div className="rounded-2xl border border-ink-700 bg-white p-6 shadow-sm transition-shadow hover:shadow-md">
+                <span className="absolute -left-[7px] top-6 h-4 w-4 rounded-full border-[3px] border-card bg-signal shadow ring-1 ring-signal-200" />
+                <div className="rounded-2xl border border-ink-700 bg-card p-6 shadow-sm transition-shadow hover:shadow-md">
                   <div className="flex flex-col gap-1 md:flex-row md:items-start md:justify-between">
                     <div>
                       <h3 className="text-lg font-semibold text-paper">{e.role}</h3>

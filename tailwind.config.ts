@@ -5,22 +5,31 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        // "Amber walnut morning" palette: #EBEFEE #CCB499 #C8906D #BB6C43 #4A413C
         ink: {
-          950: "#ffffff", // page
-          900: "#f8fafc", // section bands / panels (slate-50)
-          800: "#f1f5f9", // hover (slate-100)
-          700: "#e2e8f0", // hairlines (slate-200)
-          600: "#cbd5e1", // stronger borders (slate-300)
+          950: "#EBEFEE", // page
+          900: "#F3F0EB", // section bands / panels
+          800: "#E7E0D6", // hover
+          700: "#DDD1C2", // hairlines
+          600: "#CCB499", // stronger borders
         },
+        card: "#FAF8F5", // cards and surfaces
         paper: {
-          DEFAULT: "#0f172a", // main text (slate-900)
-          dim: "#334155", // secondary text (slate-700)
-          mute: "#64748b", // captions (slate-500)
+          DEFAULT: "#4A413C", // main text (walnut)
+          dim: "#574D47", // secondary text
+          mute: "#6B5F57", // captions
         },
         signal: {
-          DEFAULT: "#2563eb", // blue-600 accent
+          DEFAULT: "#9A5330", // accent for text/buttons (burnt orange, AA contrast)
+          bright: "#BB6C43", // palette accent for fills and highlights
+          soft: "#C8906D",
+          50: "#F7ECE5",
+          100: "#F0DCCF",
+          200: "#E3BFA8",
+          700: "#7E4326",
         },
-        mint: "#94a3b8", // neutral data colour (paired with blue)
+        walnut: "#4A413C",
+        mint: "#857669", // neutral data colour (paired with the accent)
       },
       fontFamily: {
         sans: ["var(--font-plex-sans)", "system-ui", "sans-serif"],

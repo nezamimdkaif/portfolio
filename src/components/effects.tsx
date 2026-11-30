@@ -33,7 +33,7 @@ export function CursorGlow() {
         y: sy,
         translateX: "-50%",
         translateY: "-50%",
-        background: "radial-gradient(circle, rgba(37,99,235,0.10) 0%, rgba(37,99,235,0.04) 35%, rgba(59,130,246,0) 70%)",
+        background: "radial-gradient(circle, rgba(187,108,67,0.10) 0%, rgba(187,108,67,0.04) 35%, rgba(187,108,67,0) 70%)",
       }}
     />
   );
@@ -95,7 +95,7 @@ export function Tilt({ children, className = "" }: { children: ReactNode; classN
           className="pointer-events-none absolute inset-0 rounded-lg transition-opacity duration-300"
           style={{
             opacity: glow.on ? 1 : 0,
-            boxShadow: "0 0 0 1px rgba(59,130,246,0.55), 0 18px 50px -12px rgba(59,130,246,0.35)",
+            boxShadow: "0 0 0 1px rgba(187,108,67,0.55), 0 18px 50px -12px rgba(187,108,67,0.35)",
             background: `radial-gradient(circle at ${glow.x}% ${glow.y}%, rgba(255,255,255,0.10), rgba(255,255,255,0) 45%)`,
           }}
         />

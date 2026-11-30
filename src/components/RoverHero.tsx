@@ -50,10 +50,10 @@ export default function RoverHero({ className = "" }: { className?: string }) {
     sunLight.shadow.camera.bottom = -4;
     sunLight.shadow.bias = -0.0005;
     scene.add(sunLight);
-    const rim = new THREE.DirectionalLight(0x6aa0ff, 1.6);
+    const rim = new THREE.DirectionalLight(0xffc39e, 1.6);
     rim.position.set(3, 2.5, -5);
     scene.add(rim);
-    scene.add(new THREE.HemisphereLight(0xffffff, 0xdbe4f0, 0.6));
+    scene.add(new THREE.HemisphereLight(0xffffff, 0xe8dccf, 0.6));
 
     // invisible ground that only catches the rover's soft shadow (clean product look on white)
     const ground = new THREE.Mesh(new THREE.CircleGeometry(6, 64), new THREE.ShadowMaterial({ opacity: 0.18 }));

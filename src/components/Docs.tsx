@@ -21,9 +21,9 @@ export default function Docs() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-40px" }}
             transition={{ duration: 0.5, delay: (i % 2) * 0.08 }}
-            className="group flex gap-4 rounded-2xl border border-ink-700 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-lg hover:shadow-blue-900/[0.06]"
+            className="group flex gap-4 rounded-2xl border border-ink-700 bg-card p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-signal-200 hover:shadow-lg hover:shadow-walnut/[0.06]"
           >
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-signal transition-colors group-hover:bg-signal group-hover:text-white">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-signal-50 text-signal transition-colors group-hover:bg-signal group-hover:text-white">
               <FileText size={20} />
             </span>
             <div className="min-w-0 flex-1">

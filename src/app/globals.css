@@ -12,22 +12,22 @@ html {
 }
 
 body {
-  background: #ffffff;
-  color: #0f172a;
+  background: #EBEFEE;
+  color: #4A413C;
   overflow-x: hidden;
 }
 
 
 ::selection {
-  background: #2563eb;
+  background: #BB6C43;
   color: #ffffff;
 }
 
 /* thin engineering-drawing grid used behind some panels */
 .blueprint {
   background-image:
-    linear-gradient(to right, rgba(15, 23, 42, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(15, 23, 42, 0.05) 1px, transparent 1px);
+    linear-gradient(to right, rgba(74, 65, 60, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(74, 65, 60, 0.06) 1px, transparent 1px);
   background-size: 32px 32px;
 }
 
@@ -39,13 +39,13 @@ body {
     @apply inline-flex items-center rounded border border-ink-700 bg-ink-900 px-2 py-0.5 font-mono text-[11px] text-paper-dim;
   }
   .btn {
-    @apply inline-flex items-center gap-2 rounded-md border border-ink-600 bg-white px-4 py-2 text-sm font-medium text-paper shadow-sm transition-colors hover:border-signal hover:text-signal;
+    @apply inline-flex items-center gap-2 rounded-md border border-ink-600 bg-card px-4 py-2 text-sm font-medium text-paper shadow-sm transition-colors hover:border-signal hover:text-signal;
   }
   .btn-primary {
-    @apply border-signal bg-signal text-white shadow-sm hover:border-[#1d4ed8] hover:bg-[#1d4ed8];
+    @apply border-signal bg-signal text-white shadow-sm hover:border-signal-700 hover:bg-signal-700;
   }
   .panel {
-    @apply rounded-xl border border-ink-700 bg-white shadow-sm;
+    @apply rounded-xl border border-ink-700 bg-card shadow-sm;
   }
 }
 
@@ -53,7 +53,7 @@ a:focus-visible,
 button:focus-visible,
 input:focus-visible,
 textarea:focus-visible {
-  outline: 2px solid #2563eb;
+  outline: 2px solid #BB6C43;
   outline-offset: 2px;
 }
 

@@ -26,11 +26,11 @@ export default function Hero() {
   return (
     <section id="top" className="relative overflow-hidden">
       {/* soft blue wash + dot grid */}
-      <div aria-hidden className="pointer-events-none absolute inset-0 -z-20 bg-gradient-to-b from-[#eff6ff] via-white to-white" />
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-20 bg-gradient-to-b from-[#F3E6DC] via-[#EBEFEE] to-[#EBEFEE]" />
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 -z-20 opacity-60 [mask-image:radial-gradient(ellipse_at_top_left,black_20%,transparent_70%)]"
-        style={{ backgroundImage: "radial-gradient(#cbd5e1 1px, transparent 1px)", backgroundSize: "22px 22px" }}
+        style={{ backgroundImage: "radial-gradient(#CCB499 1px, transparent 1px)", backgroundSize: "22px 22px" }}
       />
 
       <div className="relative lg:min-h-[100svh]">
@@ -105,7 +105,7 @@ export default function Hero() {
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.35 + i * 0.08, ease }}
-                className="rounded-xl border border-ink-700 bg-white/80 px-4 py-3 shadow-sm backdrop-blur"
+                className="rounded-xl border border-ink-700 bg-card/80 px-4 py-3 shadow-sm backdrop-blur"
               >
                 <div className="text-xl font-semibold tracking-tight text-paper">{s.value}</div>
                 <div className="mt-0.5 text-[12px] leading-snug text-paper-mute">{s.label}</div>
@@ -124,7 +124,7 @@ export default function Hero() {
       {/* latest updates */}
       <div className="mx-auto max-w-page px-5 pb-6 md:px-6">
         <h2 className="label mb-3">Latest</h2>
-        <ul className="divide-y divide-ink-700 rounded-xl border border-ink-700 bg-white shadow-sm">
+        <ul className="divide-y divide-ink-700 rounded-xl border border-ink-700 bg-card shadow-sm">
           {news.slice(0, 5).map((n, i) => (
             <motion.li
               key={n.text}

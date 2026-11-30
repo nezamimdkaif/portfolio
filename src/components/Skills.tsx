@@ -21,10 +21,10 @@ export default function Skills() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-40px" }}
               transition={{ duration: 0.5, delay: (i % 3) * 0.08 }}
-              className="group rounded-2xl border border-ink-700 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-lg hover:shadow-blue-900/[0.06]"
+              className="group rounded-2xl border border-ink-700 bg-card p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-signal-200 hover:shadow-lg hover:shadow-walnut/[0.06]"
             >
               <div className="flex items-center gap-3">
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-signal transition-colors group-hover:bg-signal group-hover:text-white">
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-signal-50 text-signal transition-colors group-hover:bg-signal group-hover:text-white">
                   <Icon size={19} />
                 </span>
                 <h3 className="font-semibold text-paper">{s.area}</h3>
