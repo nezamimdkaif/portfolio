@@ -118,7 +118,19 @@ export function Rule({ d = 0, className = "" }: { d?: number; className?: string
 }
 
 /* Muted video that loads when it is about to be seen and plays only while visible. */
-function LazyVideo({ m, className }: { m: Extract<Media, { kind: "video" }>; className: string }) {
+function LazyVideo({
+  m,
+  className,
+  loop = true,
+  onEnded,
+  onTime,
+}: {
+  m: Extract<Media, { kind: "video" }>;
+  className: string;
+  loop?: boolean;
+  onEnded?: () => void;
+  onTime?: (fraction: number) => void;
+}) {
   const ref = useRef<HTMLVideoElement>(null);
   const [near, setNear] = useState(false);
   useEffect(() => {
@@ -145,7 +157,9 @@ function LazyVideo({ m, className }: { m: Extract<Media, { kind: "video" }>; cla
       src={near ? getAssetPath(m.src) : undefined}
       poster={m.poster ? getAssetPath(m.poster) : undefined}
       muted
-      loop
+      loop={loop}
+      onEnded={onEnded}
+      onTimeUpdate={onTime ? (e) => onTime(e.currentTarget.currentTime / (e.currentTarget.duration || 1)) : undefined}
       playsInline
       preload="none"
       aria-label={m.alt || undefined}
@@ -154,8 +168,22 @@ function LazyVideo({ m, className }: { m: Extract<Media, { kind: "video" }>; cla
   );
 }
 
-export function MediaEl({ m, className = "", eager = false }: { m: Media; className?: string; eager?: boolean }) {
-  if (m.kind === "video") return <LazyVideo m={m} className={className} />;
+export function MediaEl({
+  m,
+  className = "",
+  eager = false,
+  loop,
+  onEnded,
+  onTime,
+}: {
+  m: Media;
+  className?: string;
+  eager?: boolean;
+  loop?: boolean;
+  onEnded?: () => void;
+  onTime?: (fraction: number) => void;
+}) {
+  if (m.kind === "video") return <LazyVideo m={m} className={className} loop={loop} onEnded={onEnded} onTime={onTime} />;
   // eslint-disable-next-line @next/next/no-img-element
   return <img src={getAssetPath(m.src)} alt={m.alt} loading={eager ? "eager" : "lazy"} decoding="async" className={className} />;
 }
