@@ -77,8 +77,9 @@ export const projectMeta: Record<string, ProjectMeta> = {
 };
 
 export const about =
-  "I am a third-year Electronics and Communication Engineering undergraduate at BIT Sindri, Dhanbad, and a research project intern at the Drone Electronics Laboratory, IIT (ISM) Dhanbad. " + // source: resume + data.ts
-  "Right now I am working on indoor 2D LiDAR mapping with ROS 2 and Cartographer for the NIDAR 2.0 AirMouse drone."; // source: resume + data.ts
+  "I'm a third-year Electronics and Communication Engineering student at BIT Sindri, working on drones and mobile robots, from choosing parts and wiring autopilots to writing ROS 2 software in Python. " + // source: resume summary + experience
+  "I can integrate sensors such as LiDAR, IMU and optical flow, set up PX4 and ArduPilot, test in Gazebo before moving to real hardware, and debug problems from flight logs and data. " + // source: resume summary + skills
+  "I'm most interested in robots that map and navigate on their own (SLAM, perception and autonomy), and in taking those ideas from simulation onto real drones."; // source: resume headline "Robotics and Autonomy" + summary // source: resume + data.ts
 
 export const facts: { k: string; v: string; sub: string }[] = [
   { k: "Currently", v: "NIDAR 2.0 AirMouse", sub: "Drone Electronics Laboratory, IIT (ISM) Dhanbad · Sep 2026–present" }, // source: resume + data.ts
