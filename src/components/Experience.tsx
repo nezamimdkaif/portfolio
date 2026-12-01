@@ -33,20 +33,20 @@ export default function Experience() {
                     <p className="mt-1 text-[14px] text-ink-soft">{e.org}</p>
                     {e.note && <p className="mt-2 text-[13.5px] italic text-ink-mute">{e.note}</p>}
                     <ul className="mt-4 space-y-2.5">
-                      {e.points.slice(0, 2).map((pt) => (
+                      {e.points.slice(0, 1).map((pt) => (
                         <li key={pt} className="flex gap-3 text-[15px] leading-relaxed text-ink-body">
                           <span className="mt-[11px] h-px w-3 shrink-0 bg-accent-gold" />
                           <span>{pt}</span>
                         </li>
                       ))}
                     </ul>
-                    {e.points.length > 2 && (
+                    {e.points.length > 1 && (
                       <details className="group mt-3">
                         <summary className="flex cursor-pointer list-none items-center gap-2 text-[13px] font-medium text-ink-soft hover:text-ink [&::-webkit-details-marker]:hidden">
-                          <span className="inline-block transition-transform duration-300 group-open:rotate-45">+</span> {e.points.length - 2} more
+                          <span className="inline-block transition-transform duration-300 group-open:rotate-45">+</span> {e.points.length - 1} more
                         </summary>
                         <ul className="mt-3 space-y-2.5">
-                          {e.points.slice(2).map((pt) => (
+                          {e.points.slice(1).map((pt) => (
                             <li key={pt} className="flex gap-3 text-[15px] leading-relaxed text-ink-body">
                               <span className="mt-[11px] h-px w-3 shrink-0 bg-accent-gold" />
                               <span>{pt}</span>
@@ -55,7 +55,6 @@ export default function Experience() {
                         </ul>
                       </details>
                     )}
-                    <p className="mt-4 text-[12.5px] text-ink-mute">{e.tags.join(" · ")}</p>
                     {e.photo && (
                       <figure className="mt-6">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -72,7 +71,7 @@ export default function Experience() {
       </section>
 
       <section aria-label="Education" className="border-t border-line">
-        <div className="shell grid gap-12 py-[clamp(56px,7vw,100px)] lg:grid-cols-12">
+        <div className="shell grid gap-12 py-[clamp(48px,6vw,80px)] lg:grid-cols-12">
           <div className="lg:col-span-4">
             <p className="eyebrow">Education</p>
             <Heading text="Where I" accent="study" className="mt-6 text-[clamp(34px,4vw,56px)]" />

@@ -3,7 +3,6 @@
 import { ArrowDown, Check, Copy } from "lucide-react";
 import { useState } from "react";
 import { availability, profile } from "@/lib/data";
-import { strip } from "@/lib/meta";
 import { getAssetPath } from "@/utils";
 import { Fade, Words } from "./motion";
 
@@ -19,7 +18,7 @@ export default function Hero() {
   return (
     <section id="top" className="pt-[var(--nav-h)]">
       <div className="shell grid items-center gap-12 pb-14 pt-12 lg:min-h-[calc(100svh-var(--nav-h)-88px)] lg:grid-cols-12 lg:gap-10 lg:pb-10 lg:pt-6">
-        <div className="lg:col-span-6">
+        <div className="lg:col-span-7">
           <Fade className="flex items-center gap-2 text-[12px] font-medium text-accent">
             <span className="h-1.5 w-1.5 rounded-full bg-accent" />
             {availability}
@@ -57,34 +56,14 @@ export default function Hero() {
           </Fade>
         </div>
 
-        <Fade d={300} className="lg:col-span-6">
+        <Fade d={300} className="mx-auto w-full max-w-[420px] lg:col-span-5 lg:col-start-8 lg:max-w-none">
           <figure className="overflow-hidden rounded-[12px] border border-line bg-card">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={getAssetPath("/img/airmouse-studio.jpg")}
-              alt="The AirMouse drone"
-              fetchPriority="high"
-              className="aspect-[16/10] w-full object-cover"
-            />
+            <img src={getAssetPath("/img/portrait.jpg")} alt={profile.name} fetchPriority="high" className="aspect-[4/5] w-full object-cover" />
           </figure>
-          <p className="mt-3 flex justify-between text-[12.5px] text-ink-mute">
-            <span>AirMouse · NIDAR 2.0</span>
-            <span>In progress</span>
-          </p>
         </Fade>
       </div>
 
-      {/* credential strip */}
-      <div className="border-y border-line">
-        <div className="shell flex flex-col gap-3 py-5 lg:flex-row lg:items-center lg:gap-10">
-          <p className="label shrink-0">Labs &amp; competitions</p>
-          <ul className="flex flex-wrap gap-x-8 gap-y-2 font-serif text-[16px] text-ink-body">
-            {strip.map((s) => (
-              <li key={s}>{s}</li>
-            ))}
-          </ul>
-        </div>
-      </div>
     </section>
   );
 }

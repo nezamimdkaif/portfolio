@@ -1,16 +1,15 @@
 import { about, facts } from "@/lib/meta";
-import { Fade, Heading, Rule } from "./motion";
+import { Fade, Rule } from "./motion";
 
 export default function About() {
   return (
-    <section id="about" className="shell py-[clamp(72px,10vw,140px)]">
+    <section id="about" className="shell border-t border-line py-[clamp(72px,10vw,140px)]">
       <div className="grid gap-12 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <p className="eyebrow">About</p>
-          <Heading text="Hello, I'm" accent="Kaif." className="mt-6 text-[clamp(40px,5vw,72px)]" />
         </div>
         <div className="lg:col-span-7">
-          <Fade as="p" className="font-serif text-[clamp(20px,1.8vw,26px)] leading-[1.45] text-ink">
+          <Fade as="p" className="font-serif text-[clamp(24px,2.3vw,34px)] leading-[1.35] text-ink">
             {about}
           </Fade>
           <div className="mt-12 grid gap-x-10 sm:grid-cols-2">

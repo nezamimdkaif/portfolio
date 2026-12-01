@@ -5,7 +5,7 @@ export const profile = {
   tagline: "I build, wire and flight-test drones.",
   intro:
     "Third-year Electronics and Communication Engineering undergraduate at BIT Sindri (B.Tech, 2024–2028) and Project Intern at the Drone Electronics Laboratory, IIT (ISM) Dhanbad. I select parts, integrate and flight-test multirotors and a VTOL, analyse flight logs, and am now working on indoor LiDAR mapping with ROS 2 for the AirMouse drone.",
-  location: "Dhanbad, Jharkhand, India",
+  location: "Dhanbad, India",
   email: "mdkaif.ece24@bitsindri.ac.in",
   github: "https://github.com/nezamimdkaif",
   githubUser: "nezamimdkaif",
@@ -85,8 +85,8 @@ export const experience: Experience[] = [
 ];
 
 export type Media =
-  | { kind: "image"; src: string; alt: string; caption?: string }
-  | { kind: "video"; src: string; alt: string; caption?: string; poster?: string };
+  | { kind: "image"; src: string; alt: string; caption?: string; fit?: "contain" }
+  | { kind: "video"; src: string; alt: string; caption?: string; poster?: string; fit?: "contain" };
 
 export type Project = {
   id: string;
@@ -113,10 +113,9 @@ export const projects: Project[] = [
     ],
     tags: ["ArduPilot", "PX4", "Pixhawk", "Mission Planner", "Herelink", "SIYI A8"],
     media: [
-      { kind: "video", src: "/video/hero-takeoff-wide.mp4", poster: "/img/hero-takeoff-wide-poster.jpg", alt: "Quadcopter taking off", caption: "Take-off" },
       { kind: "video", src: "/video/flight-test-field.mp4", poster: "/img/flight-test-field-poster.jpg", alt: "Multirotor flights on an open field", caption: "Field flight tests" },
-      { kind: "image", src: "/img/quad-build-wiring.jpg", alt: "Quadcopter frame seen from above with flight controller and wiring installed", caption: "Quad build: flight controller and wiring" },
-      { kind: "image", src: "/img/quad-build-parts.jpg", alt: "Frame, ESCs, battery and radio transmitter laid out before assembly", caption: "Parts laid out before assembly" },
+      { kind: "image", src: "/img/quad-build-wiring.jpg", alt: "Drone build in progress, seen from above", caption: "Build in progress" },
+      { kind: "image", src: "/img/quad-build-parts.jpg", alt: "Parts before assembly", caption: "Parts before assembly" },
     ],
     links: [],
   },
@@ -134,7 +133,7 @@ export const projects: Project[] = [
     tags: ["Fixed-wing VTOL", "Propulsion sizing", "FDM 3D printing", "Integration"],
     media: [
       { kind: "video", src: "/video/vtol-night-flight-test.mp4", poster: "/img/vtol-night-flight-test-poster.jpg", alt: "Fixed-wing hybrid VTOL taking off and flying in a night test", caption: "VTOL night flight test" },
-      { kind: "image", src: "/img/vtol-airframe.jpg", alt: "The fixed-wing hybrid VTOL airframe on the lab bench", caption: "The VTOL airframe" },
+      { kind: "image", src: "/img/vtol-airframe.jpg", alt: "The fixed-wing hybrid VTOL airframe", caption: "The VTOL airframe" },
       { kind: "image", src: "/img/vtol-team.jpg", alt: "Team holding the fixed-wing hybrid VTOL prototype", caption: "The VTOL prototype with the team" },
     ],
     links: [],
@@ -153,6 +152,9 @@ export const projects: Project[] = [
     tags: ["Mission Planner", "MAVExplorer", "Python", "Matplotlib", "OpenCV"],
     media: [
       { kind: "video", src: "/video/flight-path-reconstruction.mp4", alt: "Animated flight path reconstructed from a log", caption: "Flight path reconstructed from a DataFlash log" },
+      { kind: "image", src: "/img/logs-gps-glitches.jpg", fit: "contain", alt: "Bar chart of GPS glitch counts for each of the 12 logs", caption: "GPS glitches per log, all 12 logs" },
+      { kind: "image", src: "/img/logs-vibration-xyz.jpg", fit: "contain", alt: "Raw VibeX, VibeY and VibeZ vibration plots over time", caption: "Raw vibration, X, Y and Z" },
+      { kind: "image", src: "/img/logs-rcou-mission-planner.jpg", fit: "contain", alt: "Mission Planner graph of motor outputs RCOU C1 to C4", caption: "Motor outputs RCOU C1–C4 in Mission Planner" },
     ],
     links: [{ label: "Report (PDF)", href: "/docs/internship-report-uav-flight-logs-vision-landing.pdf" }],
   },
@@ -169,8 +171,9 @@ export const projects: Project[] = [
     ],
     tags: ["OpenCV", "ArUco", "ROS 2", "MAVROS", "Gazebo"],
     media: [
-      { kind: "image", src: "/img/landing-drone-pad-1.jpg", alt: "Quadrotor on the ArUco landing pad", caption: "Test drone on the ArUco pad" },
+      { kind: "image", src: "/img/landing-drone-pad-1.jpg", alt: "ArUco landing pad", caption: "ArUco landing pad" },
       { kind: "video", src: "/video/aruco-landing-gazebo.mp4", alt: "Drone landing on an ArUco marker in Gazebo", caption: "ArUco landing in Gazebo" },
+      { kind: "image", src: "/img/landing-aruco-detection.jpg", fit: "contain", alt: "Eight test frames of ArUco marker detection with the offset from the image centre", caption: "Marker detection test frames" },
     ],
     links: [{ label: "Slides (PDF)", href: "/docs/internship-presentation.pdf" }],
   },
@@ -187,6 +190,7 @@ export const projects: Project[] = [
     ],
     tags: ["ROS 2 Humble", "Cartographer", "MAVROS", "RPLIDAR", "Raspberry Pi 4"],
     media: [
+      { kind: "image", src: "/img/airmouse-studio.jpg", alt: "The AirMouse drone", caption: "AirMouse" },
       { kind: "video", src: "/video/real-map-building.mp4", alt: "RViz view of the map being built on the real drone", caption: "Map building live in RViz (8x speed)" },
       { kind: "image", src: "/img/real-map-final.jpg", alt: "Final 2D occupancy map of a room and corridor", caption: "Final map: room and corridor" },
       { kind: "image", src: "/img/real-map-top.jpg", alt: "Final map seen from above", caption: "Final map from above" },
@@ -282,7 +286,7 @@ export const docs: Doc[] = [
       "Objectives and work taken up",
       "Flight log collection and DataFlash message types",
       "Findings, challenges and learnings",
-      "Autonomy pipeline and next steps",
+      "Pipeline and next steps",
     ],
     href: "/docs/internship-presentation.pdf",
   },

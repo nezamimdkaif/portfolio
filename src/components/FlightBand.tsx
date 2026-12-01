@@ -23,7 +23,6 @@ export default function FlightBand() {
           />
         </motion.div>
       </div>
-      <p className="shell mt-3 text-[12.5px] text-ink-mute">Flight test</p>
     </section>
   );
 }

@@ -16,7 +16,7 @@ export default function Finding() {
   const onW = useTransform(scrollYProgress, [0, 1], ["0%", `${(loopClosure.avgOn / max) * 100}%`]);
 
   return (
-    <section id="finding" className="border-y border-line bg-band py-[clamp(72px,10vw,140px)]">
+    <section id="finding" className="border-t border-line py-[clamp(72px,10vw,140px)]">
       <div className="shell grid gap-14 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <p className="eyebrow">Research finding · Drone SLAM Simulator</p>

@@ -28,7 +28,7 @@ export const projectMeta: Record<string, ProjectMeta> = {
   },
   logs: {
     domain: "Data", // source: data.ts
-    status: "Completed · 56-page report", // source: resume + data.ts
+    status: "Completed", // source: resume + data.ts
     specs: [
       { k: "Logs", v: "12 ArduCopter DataFlash logs" }, // source: resume + data.ts
       { k: "Crash", v: "Roll 47°, pitch −38°, loss of control" }, // source: resume + data.ts
@@ -38,11 +38,11 @@ export const projectMeta: Record<string, ProjectMeta> = {
   },
   landing: {
     domain: "Perception", // source: data.ts
-    status: "Early prototype · Gazebo only", // source: resume + data.ts + CLAUDE.md
+    status: "Gazebo only", // source: resume + data.ts + CLAUDE.md
     specs: [
       { k: "Markers", v: "Nested ArUco, designed for 0.2–15 m" }, // source: data.ts
       { k: "Software", v: "Python ROS 2 nodes, OpenCV, MAVROS" }, // source: resume + data.ts
-      { k: "Next", v: "Move from simulation to the real drone" }, // source: data.ts
+      { k: "Tested", v: "Gazebo simulation only" }, // source: data.ts
     ],
   },
   "real-slam": {
@@ -57,7 +57,7 @@ export const projectMeta: Record<string, ProjectMeta> = {
   },
   sim: {
     domain: "Simulation", // source: data.ts
-    status: "Practice project · manual Nov 2026", // source: data.ts
+    status: "Practice project", // source: data.ts
     specs: [
       { k: "Stack", v: "ROS 2 Jazzy, Gazebo Harmonic, Cartographer" }, // source: data.ts + resume
       { k: "Finding", v: "Loop closure: 0.10 → 0.42 m mean error" }, // source: resume + data.ts
@@ -66,7 +66,7 @@ export const projectMeta: Record<string, ProjectMeta> = {
   },
   workshop: {
     domain: "Teaching", // source: data.ts
-    status: "Held 22 Aug 2026", // source: data.ts
+    status: "22 Aug 2026", // source: data.ts
     specs: [
       { k: "Host", v: "Dept of Electronics Engg, IIT (ISM)" }, // source: data.ts
       { k: "Participants", v: "50–55" }, // source: data.ts
@@ -106,8 +106,7 @@ export const capabilities: Capability[] = [
       { name: "Cartographer LiDAR SLAM", usedIn: ["real-slam", "sim"] }, // source: data.ts + resume
       { name: "RPLIDAR A2M12", usedIn: ["real-slam"] }, // source: data.ts + resume
       { name: "LiDAR-IMU integration", usedIn: ["real-slam"] }, // source: data.ts + resume
-      { name: "OpenCV", usedIn: ["landing", "logs"] }, // source: data.ts + resume
-      { name: "ArUco pose estimation", usedIn: ["landing"] }, // source: data.ts + resume
+      { name: "OpenCV", usedIn: ["landing"] }, // source: data.ts + resume
     ],
   },
   {
@@ -120,7 +119,7 @@ export const capabilities: Capability[] = [
     ],
   },
   {
-    stage: "Fly (autopilot)",
+    stage: "Autopilot",
     items: [
       { name: "ArduPilot", usedIn: ["builds", "logs"] }, // source: data.ts + resume
       { name: "PX4", usedIn: ["builds"] }, // source: data.ts + resume
@@ -131,11 +130,10 @@ export const capabilities: Capability[] = [
   {
     stage: "Software",
     items: [
-      { name: "Python", usedIn: ["logs", "landing", "sim"] }, // source: data.ts + resume
+      { name: "Python", usedIn: ["landing", "sim"] }, // source: data.ts + resume
       { name: "ROS 2 Humble / Jazzy", usedIn: ["real-slam", "sim", "landing"] }, // source: data.ts + resume
       { name: "Fast DDS", usedIn: ["real-slam"] }, // source: data.ts + resume
       { name: "RViz", usedIn: ["real-slam", "sim"] }, // source: data.ts + resume
-      { name: "Gazebo", usedIn: ["sim", "landing"] }, // source: data.ts + resume
     ],
   },
   {

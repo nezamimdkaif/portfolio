@@ -30,7 +30,7 @@ export default function Nav() {
           {profile.name}
         </a>
         <nav className="hidden items-center gap-7 lg:flex" aria-label="Sections">
-          {sections.slice(1, -1).map((s) => (
+          {sections.filter((s) => ["about", "work", "experience", "skills"].includes(s.id)).map((s) => (
             <a
               key={s.id}
               href={`#${s.id}`}

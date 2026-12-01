@@ -26,7 +26,7 @@ export default function Gallery({ media, label }: { media: Media[]; label: strin
           touchX.current = null;
         }}
       >
-        <MediaEl key={m.src} m={m} className="h-full w-full object-cover" />
+        <MediaEl key={m.src} m={m} className={`h-full w-full ${m.fit === "contain" ? "bg-white object-contain p-3" : "object-cover"}`} />
         {n > 1 && (
           <>
             <button

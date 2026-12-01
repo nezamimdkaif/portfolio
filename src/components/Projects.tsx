@@ -46,8 +46,7 @@ function Chapter({ p, i }: { p: Project; i: number }) {
           )}
 
           <Fade d={300} className="mt-5">
-            <p className="text-[12.5px] leading-relaxed text-ink-mute">{p.tags.join(" · ")}</p>
-            <details className="group mt-4">
+            <details className="group">
               <summary className="flex cursor-pointer list-none items-center gap-2 text-[13px] font-medium text-ink-soft transition-colors hover:text-ink [&::-webkit-details-marker]:hidden">
                 <span className="inline-block transition-transform duration-300 group-open:rotate-45">+</span> Details
               </summary>
@@ -97,8 +96,8 @@ export default function Projects() {
                 <Fade d={i * 50}>
                   <a href={`#p-${p.id}`} className="group grid grid-cols-[1fr_auto] items-center gap-4 border-b border-line py-4 sm:grid-cols-[1fr_10rem_12rem_auto]">
                     <span className="font-serif text-[clamp(18px,1.6vw,22px)] text-ink transition-colors group-hover:text-accent">{p.title}</span>
-                    <span className="hidden text-[13px] text-ink-mute sm:block">{meta?.domain}</span>
-                    <span className="hidden text-[13px] text-accent sm:block">{meta?.status}</span>
+                    <span className="hidden whitespace-nowrap text-[13px] text-ink-mute sm:block">{meta?.domain}</span>
+                    <span className="hidden whitespace-nowrap text-[13px] text-accent sm:block">{meta?.status}</span>
                     <ArrowRight size={16} className="text-ink-mute transition-transform group-hover:translate-x-1 group-hover:text-ink" />
                   </a>
                 </Fade>

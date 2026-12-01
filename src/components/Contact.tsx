@@ -2,9 +2,8 @@
 
 import { Check, Copy } from "lucide-react";
 import { useEffect, useState } from "react";
-import { availability, profile } from "@/lib/data";
+import { profile } from "@/lib/data";
 import { getAssetPath } from "@/utils";
-import GitHubLive from "./GitHubLive";
 
 export default function Contact() {
   const [copied, setCopied] = useState(false);
@@ -31,12 +30,10 @@ export default function Contact() {
         <h2 className="mt-6 font-serif text-[clamp(40px,5.4vw,80px)] leading-[1.04] tracking-[-0.02em]">
           Get in <span className="italic text-accent-gold">touch.</span>
         </h2>
-        <p className="mt-5 text-[15px] text-[#B9AFA7]">{availability}</p>
 
         <div className="mt-12 flex flex-col gap-5 border-y border-white/10 py-8 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <p className="text-[12.5px] text-[#B9AFA7]">Email is the fastest way to reach me.</p>
-            <a href={`mailto:${profile.email}`} className="mt-2 block break-all font-serif text-[clamp(24px,3.2vw,44px)] hover:text-accent-gold">
+            <a href={`mailto:${profile.email}`} className="block break-all font-serif text-[clamp(24px,3.2vw,44px)] hover:text-accent-gold">
               {profile.email}
             </a>
           </div>
@@ -45,8 +42,8 @@ export default function Contact() {
           </button>
         </div>
 
-        <div className="mt-10 grid gap-10 lg:grid-cols-12">
-          <dl className="grid grid-cols-2 gap-6 text-[14px] lg:col-span-6">
+        <div className="mt-10">
+          <dl className="grid grid-cols-2 gap-6 text-[14px] sm:grid-cols-3 lg:grid-cols-5">
             {[
               { k: "LinkedIn", v: "md-kaif-nezami", href: profile.linkedin },
               { k: "GitHub", v: profile.githubUser, href: profile.github },
@@ -68,9 +65,6 @@ export default function Contact() {
               </div>
             ))}
           </dl>
-          <div className="rounded-[10px] bg-[#F4F2EE] text-ink lg:col-span-6">
-            <GitHubLive />
-          </div>
         </div>
       </div>
       <footer className="border-t border-white/10">
