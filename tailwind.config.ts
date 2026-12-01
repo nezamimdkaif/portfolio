@@ -5,31 +5,28 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Dark "Amber walnut night": built from the palette #EBEFEE #CCB499 #C8906D #BB6C43 #4A413C
+        // Light editorial theme from the "Amber walnut morning" palette:
+        // #EBEFEE #CCB499 #C8906D #BB6C43 #4A413C
+        page: "#EEF0EF", // page background
+        band: "#E4E7E5", // alternating section band
+        card: "#F7F7F5", // media cards / surfaces
+        line: "#D6D3CD", // hairlines
         ink: {
-          950: "#0E0C0B", // page
-          900: "#151210", // raised bands
-          800: "#1E1A17", // hover / tracks
-          700: "#2C2622", // hairlines
-          600: "#4A413C", // stronger lines (walnut)
+          DEFAULT: "#2A2421", // headings
+          body: "#4A413C", // body text (palette walnut)
+          soft: "#6E635B", // secondary text
+          mute: "#8A7F77", // captions, labels
         },
-        card: "#141110",
-        paper: {
-          DEFAULT: "#EBEFEE", // main text
-          dim: "#BDB4AC", // secondary text
-          mute: "#8E847C", // captions
-        },
-        signal: {
-          DEFAULT: "#D9A07A", // accent for text on dark
-          bright: "#C8906D", // palette accent
-          deep: "#BB6C43",
+        accent: {
+          DEFAULT: "#9A5330", // italic accent words, links (AA on page)
+          gold: "#C8906D", // short rules, markers
           sand: "#CCB499",
         },
+        night: "#231D1A", // contact panel
       },
       fontFamily: {
-        sans: ["var(--font-plex-sans)", "system-ui", "sans-serif"],
-        mono: ["var(--font-plex-mono)", "ui-monospace", "monospace"],
-        serif: ["var(--font-plex-serif)", "Georgia", "serif"],
+        sans: ["var(--font-sans)", "Helvetica Neue", "Arial", "sans-serif"],
+        serif: ["var(--font-serif)", "Georgia", "serif"],
       },
     },
   },

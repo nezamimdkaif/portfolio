@@ -1,80 +1,75 @@
-import { ArrowUpRight } from "lucide-react";
-import type { CSSProperties } from "react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { projects, type Project } from "@/lib/data";
+import { projectMeta } from "@/lib/meta";
 import { getAssetPath } from "@/utils";
-import { Fade, Photo, RiseHeading, Rule } from "./motion";
-
-/* Each project is a chapter: the text stays pinned on one side while its photos
-   and videos scroll past on the other, unmasking as they arrive. */
+import Gallery from "./Gallery";
+import { Fade, Heading, Rule } from "./motion";
 
 function Chapter({ p, i }: { p: Project; i: number }) {
+  const meta = projectMeta[p.id];
   const flip = i % 2 === 1;
-  const n = String(i + 1).padStart(2, "0");
   return (
-    <article id={`p-${p.id}`} className="scroll-mt-[var(--nav-h)] py-[clamp(36px,5vw,72px)]">
-      <Rule className="mb-[clamp(28px,3.5vw,52px)] bg-ink-700" />
-      <div className="grid grid-cols-12 gap-x-6 gap-y-10">
-        <div className={`col-span-12 lg:col-span-5 ${flip ? "lg:order-2 lg:col-start-8" : ""}`}>
-          <div className="lg:sticky lg:top-[calc(var(--nav-h)+6vh)]">
-            <p data-rv className="rv-fade label flex flex-col gap-1.5 sm:flex-row sm:items-center sm:gap-3">
-              <span className="whitespace-nowrap text-signal">
-                {n} / {String(projects.length).padStart(2, "0")}
-              </span>
-              <span className="hidden h-px w-8 bg-ink-600 sm:block" />
-              <span>{p.kicker}</span>
+    <article id={`p-${p.id}`} className="scroll-mt-[calc(var(--nav-h)+16px)] py-[clamp(48px,7vw,96px)]">
+      <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-14">
+        <Fade className={`lg:col-span-7 ${flip ? "lg:order-2" : ""}`}>
+          <Gallery media={p.media} label={p.title} />
+        </Fade>
+
+        <div className={`lg:col-span-5 ${flip ? "lg:order-1" : ""}`}>
+          {meta && (
+            <p className="label">
+              {meta.domain} <span className="mx-1.5 text-line">·</span> <span className="text-accent">{meta.status}</span>
             </p>
-            <RiseHeading as="h3" text={p.title} className="display mt-5 text-[clamp(32px,3.4vw,56px)] leading-[1.06]" />
-            <Fade d={200} as="p" className="mt-6 text-[clamp(15px,1.15vw,18px)] leading-relaxed text-paper-dim">
-              {p.summary}
+          )}
+          <Heading as="h3" text={p.title} className="mt-4 text-[clamp(30px,3vw,44px)] leading-[1.08]" />
+          <Fade as="p" d={150} className="mt-5 text-[15.5px] leading-relaxed text-ink-body">
+            {p.summary}
+          </Fade>
+          {meta?.myPart && (
+            <Fade as="p" d={200} className="mt-4 text-[15px] leading-relaxed text-ink-body">
+              <span className="font-semibold text-ink">My part: </span>
+              {meta.myPart}
             </Fade>
-            <Fade d={300}>
-              <details className="group mt-5 border-t border-ink-700 pt-4">
-                <summary className="flex cursor-pointer list-none items-center gap-2 font-mono text-[12px] uppercase tracking-[0.14em] text-paper-dim transition-colors hover:text-paper [&::-webkit-details-marker]:hidden">
-                  <span className="inline-block transition-transform duration-300 group-open:rotate-45">+</span> Details
-                </summary>
-                <ul className="mt-4 space-y-3">
-                  {p.points.map((pt) => (
-                    <li key={pt} className="flex gap-3 text-[15px] leading-relaxed text-paper-dim">
-                      <span className="mt-[11px] h-px w-4 shrink-0 bg-signal" />
-                      <span>{pt}</span>
-                    </li>
-                  ))}
-                </ul>
-              </details>
+          )}
+
+          {meta && (
+            <Fade d={250} className="mt-7">
+              <dl className="divide-y divide-line border-y border-line">
+                {meta.specs.map((s) => (
+                  <div key={s.k} className="grid grid-cols-[7.5rem_1fr] gap-4 py-3 text-[14px]">
+                    <dt className="text-ink-mute">{s.k}</dt>
+                    <dd className="text-ink">{s.v}</dd>
+                  </div>
+                ))}
+              </dl>
             </Fade>
-            <Fade d={500} className="mt-7 flex flex-wrap gap-1.5">
-              {p.tags.map((t) => (
-                <span key={t} className="tag">
-                  {t}
-                </span>
-              ))}
-            </Fade>
+          )}
+
+          <Fade d={300} className="mt-5">
+            <p className="text-[12.5px] leading-relaxed text-ink-mute">{p.tags.join(" · ")}</p>
+            <details className="group mt-4">
+              <summary className="flex cursor-pointer list-none items-center gap-2 text-[13px] font-medium text-ink-soft transition-colors hover:text-ink [&::-webkit-details-marker]:hidden">
+                <span className="inline-block transition-transform duration-300 group-open:rotate-45">+</span> Details
+              </summary>
+              <ul className="mt-3 space-y-2.5">
+                {p.points.map((pt) => (
+                  <li key={pt} className="flex gap-3 text-[14.5px] leading-relaxed text-ink-body">
+                    <span className="mt-[10px] h-px w-3 shrink-0 bg-accent-gold" />
+                    <span>{pt}</span>
+                  </li>
+                ))}
+              </ul>
+            </details>
             {p.links.length > 0 && (
-              <Fade d={560} className="mt-6 flex flex-wrap gap-5">
+              <div className="mt-5 flex flex-wrap gap-5">
                 {p.links.map((l) => (
-                  <a key={l.href} href={getAssetPath(l.href)} target="_blank" rel="noreferrer" className="ulink inline-flex items-center gap-1 text-[15px] text-signal">
-                    {l.label} <ArrowUpRight size={15} />
+                  <a key={l.href} href={getAssetPath(l.href)} target="_blank" rel="noreferrer" className="ulink inline-flex items-center gap-1 text-[14px] text-accent">
+                    {l.label} <ArrowUpRight size={14} />
                   </a>
                 ))}
-              </Fade>
+              </div>
             )}
-          </div>
-        </div>
-
-        <div className={`col-span-12 space-y-[clamp(28px,4vw,64px)] lg:col-span-7 ${flip ? "lg:order-1 lg:col-start-1" : ""}`}>
-          {p.media.map((m, k) => (
-            <figure key={m.src} className={k % 2 === 1 && p.media.length > 2 ? "lg:ml-[16%]" : ""}>
-              <Photo m={m} shift={k === 0 ? 50 : 35} className={k === 0 ? "aspect-[16/10]" : "aspect-[4/3]"} />
-              {m.caption && (
-                <figcaption data-rv className="rv-fade mt-3 flex gap-3 font-mono text-[13px] text-paper-dim" style={{ "--d": "300ms" } as CSSProperties}>
-                  <span className="whitespace-nowrap text-signal">
-                    Fig. {n}.{k + 1}
-                  </span>
-                  <span>{m.caption}</span>
-                </figcaption>
-              )}
-            </figure>
-          ))}
+          </Fade>
         </div>
       </div>
     </article>
@@ -83,16 +78,42 @@ function Chapter({ p, i }: { p: Project; i: number }) {
 
 export default function Projects() {
   return (
-    <section id="projects" className="shell pt-[clamp(96px,12vw,200px)]">
-      <div className="grid grid-cols-12 gap-x-4 gap-y-6">
-        <p className="label col-span-12">
-          <span className="text-signal">01</span> — Projects
-        </p>
-        <RiseHeading text="Selected work." className="display col-span-12 text-[clamp(48px,7vw,124px)] lg:col-span-7" />
+    <section id="work" className="shell pt-[clamp(72px,10vw,140px)]">
+      <div className="grid gap-8 lg:grid-cols-12">
+        <div className="lg:col-span-7">
+          <p className="eyebrow">Work</p>
+          <Heading text="Selected" accent="work." className="mt-6 text-[clamp(40px,5vw,72px)]" />
+        </div>
       </div>
-      <div className="mt-[clamp(24px,4vw,64px)]">
+
+      {/* index */}
+      <div className="mt-[clamp(40px,5vw,72px)]">
+        <Rule />
+        <ul>
+          {projects.map((p, i) => {
+            const meta = projectMeta[p.id];
+            return (
+              <li key={p.id}>
+                <Fade d={i * 50}>
+                  <a href={`#p-${p.id}`} className="group grid grid-cols-[1fr_auto] items-center gap-4 border-b border-line py-4 sm:grid-cols-[1fr_10rem_12rem_auto]">
+                    <span className="font-serif text-[clamp(18px,1.6vw,22px)] text-ink transition-colors group-hover:text-accent">{p.title}</span>
+                    <span className="hidden text-[13px] text-ink-mute sm:block">{meta?.domain}</span>
+                    <span className="hidden text-[13px] text-accent sm:block">{meta?.status}</span>
+                    <ArrowRight size={16} className="text-ink-mute transition-transform group-hover:translate-x-1 group-hover:text-ink" />
+                  </a>
+                </Fade>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+
+      <div>
         {projects.map((p, i) => (
-          <Chapter key={p.id} p={p} i={i} />
+          <div key={p.id}>
+            {i > 0 && <Rule />}
+            <Chapter p={p} i={i} />
+          </div>
         ))}
       </div>
     </section>

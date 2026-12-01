@@ -113,6 +113,7 @@ export const projects: Project[] = [
     ],
     tags: ["ArduPilot", "PX4", "Pixhawk", "Mission Planner", "Herelink", "SIYI A8"],
     media: [
+      { kind: "video", src: "/video/hero-takeoff-wide.mp4", poster: "/img/hero-takeoff-wide-poster.jpg", alt: "Quadcopter taking off", caption: "Take-off" },
       { kind: "video", src: "/video/flight-test-field.mp4", poster: "/img/flight-test-field-poster.jpg", alt: "Multirotor flights on an open field", caption: "Field flight tests" },
       { kind: "image", src: "/img/quad-build-wiring.jpg", alt: "Quadcopter frame seen from above with flight controller and wiring installed", caption: "Quad build: flight controller and wiring" },
       { kind: "image", src: "/img/quad-build-parts.jpg", alt: "Frame, ESCs, battery and radio transmitter laid out before assembly", caption: "Parts laid out before assembly" },
@@ -186,7 +187,6 @@ export const projects: Project[] = [
     ],
     tags: ["ROS 2 Humble", "Cartographer", "MAVROS", "RPLIDAR", "Raspberry Pi 4"],
     media: [
-      { kind: "image", src: "/img/airmouse-studio.jpg", alt: "The AirMouse drone", caption: "AirMouse" },
       { kind: "video", src: "/video/real-map-building.mp4", alt: "RViz view of the map being built on the real drone", caption: "Map building live in RViz (8x speed)" },
       { kind: "image", src: "/img/real-map-final.jpg", alt: "Final 2D occupancy map of a room and corridor", caption: "Final map: room and corridor" },
       { kind: "image", src: "/img/real-map-top.jpg", alt: "Final map seen from above", caption: "Final map from above" },
@@ -248,7 +248,7 @@ export type Doc = {
 
 export const docs: Doc[] = [
   {
-    title: "UAV Flight-Data Analysis and Vision-Based Autonomous Landing",
+    title: "Flight-Log Analysis and Vision-Based Landing for UAVs",
     type: "Internship report",
     meta: "56 pages · IIT (ISM) project MeitY/2022-2023/958/ECE",
     date: "Jul 2026",
@@ -318,10 +318,11 @@ export const loopClosure = {
 
 export const sections = [
   { id: "top", label: "Home" },
-  { id: "projects", label: "Projects" },
+  { id: "about", label: "About" },
+  { id: "work", label: "Work" },
   { id: "finding", label: "Finding" },
-  { id: "work", label: "Experience" },
-  { id: "skills", label: "Skills" },
-  { id: "docs", label: "Documentation" },
+  { id: "experience", label: "Experience" },
+  { id: "skills", label: "Capabilities" },
+  { id: "docs", label: "Docs" },
   { id: "contact", label: "Contact" },
 ];

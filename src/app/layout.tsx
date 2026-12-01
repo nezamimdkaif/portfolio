@@ -1,26 +1,19 @@
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Sans, IBM_Plex_Mono, IBM_Plex_Serif } from "next/font/google";
+import { Albert_Sans, Newsreader } from "next/font/google";
 import "./globals.css";
 
-const plexSans = IBM_Plex_Sans({
+const sans = Albert_Sans({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
-  variable: "--font-plex-sans",
+  weight: ["400", "500", "600"],
+  variable: "--font-sans",
   display: "swap",
 });
 
-const plexMono = IBM_Plex_Mono({
+const serif = Newsreader({
   subsets: ["latin"],
   weight: ["400", "500"],
-  variable: "--font-plex-mono",
-  display: "swap",
-});
-
-const plexSerif = IBM_Plex_Serif({
-  subsets: ["latin"],
-  weight: ["300", "400"],
   style: ["normal", "italic"],
-  variable: "--font-plex-serif",
+  variable: "--font-serif",
   display: "swap",
 });
 
@@ -29,7 +22,7 @@ export const metadata: Metadata = {
   description:
     "Md Kaif Nezami builds, integrates and flight-tests drones at the Drone Electronics Laboratory, IIT (ISM) Dhanbad: multirotor and VTOL builds, flight-log analysis, and indoor LiDAR mapping with ROS 2. B.Tech ECE, BIT Sindri.",
   authors: [{ name: "Md Kaif Nezami" }],
-  keywords: ["Md Kaif Nezami", "ROS 2", "SLAM", "Cartographer", "UAV", "drone", "robotics", "Python", "Gazebo", "PX4", "ArduPilot"],
+  keywords: ["Md Kaif Nezami", "ROS 2", "SLAM", "Cartographer", "UAV", "drone", "Python", "Gazebo", "PX4", "ArduPilot"],
   openGraph: {
     title: "Md Kaif Nezami | Portfolio",
     description: "Drone builds, flight testing, flight-log analysis and LiDAR mapping with ROS 2.",
@@ -38,15 +31,15 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0E0C0B",
+  themeColor: "#EEF0EF",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${plexSans.variable} ${plexMono.variable} ${plexSerif.variable}`}>
+    <html lang="en" className={`${sans.variable} ${serif.variable}`}>
       <body className="font-sans antialiased">
         <noscript>
-          <style>{`.rv-word>span,.rv-fade,.rv-rule,.rv-photo .rv-clip,.rv-photo .rv-media{transform:none!important;opacity:1!important;clip-path:none!important;filter:none!important}.redact-bar{display:none}`}</style>
+          <style>{`.rv-word>span,.rv-fade,.rv-rule{transform:none!important;opacity:1!important}`}</style>
         </noscript>
         {children}
       </body>

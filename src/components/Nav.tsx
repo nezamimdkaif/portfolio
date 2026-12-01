@@ -1,24 +1,15 @@
 "use client";
 
-import { motion, useMotionValueEvent, useScroll, useSpring } from "framer-motion";
+import { motion, useScroll, useSpring } from "framer-motion";
 import { useEffect, useState } from "react";
 import { profile, sections } from "@/lib/data";
 import { getAssetPath } from "@/utils";
 
 export default function Nav() {
-  const { scrollY, scrollYProgress } = useScroll();
+  const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
-  const [hidden, setHidden] = useState(false);
-  const [solid, setSolid] = useState(false);
   const [active, setActive] = useState("top");
   const [open, setOpen] = useState(false);
-
-  // hide while scrolling down, show again when scrolling up
-  useMotionValueEvent(scrollY, "change", (y) => {
-    const prev = scrollY.getPrevious() ?? 0;
-    setHidden(y > prev && y > 400 && !open);
-    setSolid(y > 40);
-  });
 
   useEffect(() => {
     const els = sections.map((s) => document.getElementById(s.id)).filter(Boolean) as HTMLElement[];
@@ -30,40 +21,46 @@ export default function Nav() {
   }, []);
 
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 transition-[transform,background-color] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-        hidden ? "-translate-y-full" : "translate-y-0"
-      } ${solid || open ? "bg-ink-950/85" : "bg-ink-950/60"} backdrop-blur-md`}
-    >
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-line/70 bg-page/85 backdrop-blur-md">
       <div className="shell flex h-[var(--nav-h)] items-center justify-between">
-        <a href="#top" className="font-serif text-[19px] tracking-tight text-paper">
+        <a href="#top" className="flex items-center gap-2.5 font-serif text-[18px] text-ink">
+          <span aria-hidden className="flex h-6 w-6 items-center justify-center rounded-full border border-ink/40 font-sans text-[10px] font-semibold">
+            K
+          </span>
           {profile.name}
         </a>
         <nav className="hidden items-center gap-7 lg:flex" aria-label="Sections">
-          {sections.slice(1).map((s) => (
-            <a key={s.id} href={`#${s.id}`} className={`ulink text-[14px] transition-colors ${active === s.id ? "text-paper" : "text-paper/80 hover:text-paper"}`}>
+          {sections.slice(1, -1).map((s) => (
+            <a
+              key={s.id}
+              href={`#${s.id}`}
+              className={`text-[13.5px] transition-colors ${active === s.id ? "text-ink underline decoration-accent-gold underline-offset-[6px]" : "text-ink-soft hover:text-ink"}`}
+            >
               {s.label}
             </a>
           ))}
-          <a href={getAssetPath(profile.resume)} target="_blank" rel="noreferrer" className="btn btn-primary px-4 py-1.5">
-            Resume
+          <a href={getAssetPath(profile.resume)} target="_blank" rel="noreferrer" className="text-[13.5px] text-ink-soft hover:text-ink">
+            Resume ↗
+          </a>
+          <a href="#contact" className="btn px-3.5 py-1.5">
+            Get in touch
           </a>
         </nav>
         <button className="relative h-10 w-10 lg:hidden" onClick={() => setOpen(!open)} aria-label="Toggle menu" aria-expanded={open}>
-          <span className={`absolute left-2 right-2 h-px bg-paper transition-transform duration-500 ${open ? "top-5 rotate-45" : "top-4"}`} />
-          <span className={`absolute left-2 right-2 h-px bg-paper transition-transform duration-500 ${open ? "top-5 -rotate-45" : "top-6"}`} />
+          <span className={`absolute left-2 right-2 h-px bg-ink transition-transform duration-300 ${open ? "top-5 rotate-45" : "top-4"}`} />
+          <span className={`absolute left-2 right-2 h-px bg-ink transition-transform duration-300 ${open ? "top-5 -rotate-45" : "top-6"}`} />
         </button>
       </div>
-      <motion.div className="h-px origin-left bg-signal-bright/80" style={{ scaleX: progress }} />
+      <motion.div className="h-px origin-left bg-accent-gold" style={{ scaleX: progress }} />
       {open && (
-        <nav className="shell pb-6 pt-2 lg:hidden" aria-label="Sections">
+        <nav className="shell border-t border-line pb-6 pt-3 lg:hidden" aria-label="Sections">
           {sections.slice(1).map((s) => (
-            <a key={s.id} href={`#${s.id}`} onClick={() => setOpen(false)} className="display block py-2 text-3xl text-paper">
+            <a key={s.id} href={`#${s.id}`} onClick={() => setOpen(false)} className="block py-2 font-serif text-2xl text-ink">
               {s.label}
             </a>
           ))}
-          <a href={getAssetPath(profile.resume)} target="_blank" rel="noreferrer" className="btn btn-primary mt-4">
-            Resume (PDF)
+          <a href={getAssetPath(profile.resume)} target="_blank" rel="noreferrer" className="mt-3 block text-[15px] text-accent">
+            Resume (PDF) ↗
           </a>
         </nav>
       )}

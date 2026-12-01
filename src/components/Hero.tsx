@@ -1,75 +1,90 @@
-import { ArrowDown, ArrowUpRight, Github, Linkedin, Mail } from "lucide-react";
+"use client";
+
+import { ArrowDown, Check, Copy } from "lucide-react";
+import { useState } from "react";
 import { availability, profile } from "@/lib/data";
+import { strip } from "@/lib/meta";
 import { getAssetPath } from "@/utils";
 import { Fade, Words } from "./motion";
-import HeroBg from "./HeroBg";
 
 export default function Hero() {
-  return (
-    <section id="top" className="relative flex min-h-[100svh] items-end overflow-hidden pt-[var(--nav-h)] lg:items-center">
-      <HeroBg />
-      <div className="shell relative z-10 pb-24 lg:pb-0">
-        <div className="flex flex-col gap-8 lg:max-w-[46vw]">
-          <Fade className="label flex">
-            <span className="flex items-center gap-2 whitespace-nowrap text-[11px] tracking-[0.1em] text-signal sm:text-[12px] sm:tracking-[0.16em]">
-              <span className="h-1.5 w-1.5 rounded-full bg-signal" />
-              {availability}
-            </span>
-          </Fade>
+  const [copied, setCopied] = useState(false);
+  const copy = () => {
+    navigator.clipboard?.writeText(profile.email).then(() => {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1600);
+    });
+  };
 
-          <h1 data-rv className="display text-[clamp(52px,min(7.4vw,13vh),132px)] leading-[0.95]" aria-label={profile.name}>
+  return (
+    <section id="top" className="pt-[var(--nav-h)]">
+      <div className="shell grid items-center gap-12 pb-14 pt-12 lg:min-h-[calc(100svh-var(--nav-h)-88px)] lg:grid-cols-12 lg:gap-10 lg:pb-10 lg:pt-6">
+        <div className="lg:col-span-6">
+          <Fade className="flex items-center gap-2 text-[12px] font-medium text-accent">
+            <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+            {availability}
+          </Fade>
+          <h1 data-rv className="h-display mt-6 text-[clamp(56px,7.6vw,112px)] leading-[0.95]" aria-label={profile.name}>
             <span className="block">
-              <Words text="Md Kaif" d={150} />
+              <Words text="Md Kaif" d={120} />
             </span>
             <span className="block">
-              <Words text="Nezami" d={280} className="italic text-signal" />
+              <Words text="Nezami" d={240} className="italic text-accent" />
             </span>
           </h1>
-
-          <Fade d={700} className="max-w-[560px]">
-            <p className="text-[clamp(17px,1.35vw,21px)] leading-relaxed text-paper/80">
-              Drone builds, flight testing and LiDAR mapping at the <span className="text-paper">Drone Electronics Laboratory, IIT (ISM) Dhanbad</span>.
-              B.Tech ECE, BIT Sindri.
-            </p>
+          <Fade d={500} as="p" className="mt-7 max-w-[34rem] text-[17px] leading-relaxed text-ink-body">
+            Drone builds, flight testing and LiDAR mapping at the <span className="text-ink">Drone Electronics Laboratory, IIT (ISM) Dhanbad</span>.
+            B.Tech ECE, BIT Sindri.
           </Fade>
-
-          <Fade d={1050} className="flex flex-wrap items-center gap-x-6 gap-y-4">
-            <a href={getAssetPath(profile.resume)} target="_blank" rel="noreferrer" className="btn btn-primary">
-              Resume <ArrowUpRight size={16} />
+          <Fade d={650} className="mt-8 flex flex-wrap items-center gap-3">
+            <a href="#work" className="btn btn-dark">
+              View the work <ArrowDown size={15} />
             </a>
-            <a href="#projects" className="ulink text-[15px] text-paper/80 hover:text-paper">
-              See the work →
+            <button onClick={copy} className="btn font-normal text-ink-body" aria-label="Copy email address">
+              {profile.email} {copied ? <Check size={14} className="text-accent" /> : <Copy size={14} />}
+            </button>
+          </Fade>
+          <Fade d={750} className="mt-6 flex gap-6 text-[13.5px] text-ink-soft">
+            <a href={profile.linkedin} target="_blank" rel="noreferrer" className="ulink hover:text-ink">
+              LinkedIn ↗
             </a>
-            <span className="flex items-center gap-1">
-              {[
-                { href: profile.github, icon: Github, label: "GitHub" },
-                { href: profile.linkedin, icon: Linkedin, label: "LinkedIn" },
-                { href: `mailto:${profile.email}`, icon: Mail, label: "Email" },
-              ].map(({ href, icon: Icon, label }) => (
-                <a
-                  key={label}
-                  href={href}
-                  target={href.startsWith("mailto") ? undefined : "_blank"}
-                  rel="noreferrer"
-                  aria-label={label}
-                  className="flex h-10 w-10 items-center justify-center rounded-full text-paper-dim transition-colors hover:bg-ink-800 hover:text-paper"
-                >
-                  <Icon size={18} />
-                </a>
-              ))}
-            </span>
+            <a href={profile.github} target="_blank" rel="noreferrer" className="ulink hover:text-ink">
+              GitHub ↗
+            </a>
+            <a href={getAssetPath(profile.resume)} target="_blank" rel="noreferrer" className="ulink hover:text-ink">
+              Resume ↗
+            </a>
           </Fade>
         </div>
+
+        <Fade d={300} className="lg:col-span-6">
+          <figure className="overflow-hidden rounded-[12px] border border-line bg-card">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={getAssetPath("/img/airmouse-studio.jpg")}
+              alt="The AirMouse drone"
+              fetchPriority="high"
+              className="aspect-[16/10] w-full object-cover"
+            />
+          </figure>
+          <p className="mt-3 flex justify-between text-[12.5px] text-ink-mute">
+            <span>AirMouse · NIDAR 2.0</span>
+            <span>In progress</span>
+          </p>
+        </Fade>
       </div>
 
-      <a href="#projects" className="absolute bottom-6 left-[var(--gutter)] z-10 hidden items-center gap-3 lg:flex" aria-label="Scroll down">
-        <span className="relative block h-10 w-px overflow-hidden bg-ink-700">
-          <span className="cue absolute inset-0 bg-paper" />
-        </span>
-        <span className="label flex items-center gap-1">
-          Scroll <ArrowDown size={12} />
-        </span>
-      </a>
+      {/* credential strip */}
+      <div className="border-y border-line">
+        <div className="shell flex flex-col gap-3 py-5 lg:flex-row lg:items-center lg:gap-10">
+          <p className="label shrink-0">Labs &amp; competitions</p>
+          <ul className="flex flex-wrap gap-x-8 gap-y-2 font-serif text-[16px] text-ink-body">
+            {strip.map((s) => (
+              <li key={s}>{s}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
     </section>
   );
 }
