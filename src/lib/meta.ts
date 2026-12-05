@@ -53,7 +53,16 @@ export const projectMeta: Record<string, ProjectMeta> = {
       { k: "IMU", v: "Pixhawk 6C, 50 Hz via MAVROS" }, // source: data.ts + resume
       { k: "SLAM", v: "Cartographer 2D on Raspberry Pi 4" }, // source: data.ts + resume
     ],
-    myPart: "Selected the full AirMouse stack from datasheets; integrated LiDAR and IMU; fixed Fast DDS discovery over WiFi.", // source: resume + data.ts + CLAUDE.md
+    myPart: "Selected the full AirMouse stack from datasheets; integrated LiDAR and IMU; fixed Fast DDS discovery over WiFi; one-command start at boot and a wireless ground station.", // source: resume + data.ts + CLAUDE.md
+  },
+  "airmouse-sim": {
+    domain: "Simulation", // source: NIDAR CLAUDE.md T01-T03
+    status: "In progress", // source: NIDAR CLAUDE.md
+    specs: [
+      { k: "Autopilot", v: "ArduPilot SITL 4.7.3, GPS off" }, // source: T01
+      { k: "World", v: "Seeded 15 x 15 m maze generator" }, // source: T02
+      { k: "Sim", v: "Gazebo Harmonic, LiDAR + camera" }, // source: T03
+    ],
   },
   sim: {
     domain: "Simulation", // source: data.ts
@@ -122,7 +131,7 @@ export const capabilities: Capability[] = [
   {
     stage: "Autopilot",
     items: [
-      { name: "ArduPilot", usedIn: ["builds", "logs"] }, // source: data.ts + resume
+      { name: "ArduPilot", usedIn: ["builds", "logs", "airmouse-sim"] }, // source: data.ts + resume
       { name: "PX4", usedIn: ["builds"] }, // source: data.ts + resume
       { name: "MAVLink / MAVROS", usedIn: ["real-slam", "landing"] }, // source: data.ts + resume
       { name: "Mission Planner", usedIn: ["builds", "logs"] }, // source: data.ts + resume
@@ -131,7 +140,7 @@ export const capabilities: Capability[] = [
   {
     stage: "Software",
     items: [
-      { name: "Python", usedIn: ["landing", "sim"] }, // source: data.ts + resume
+      { name: "Python", usedIn: ["landing", "sim", "airmouse-sim"] }, // source: data.ts + resume
       { name: "ROS 2 Humble / Jazzy", usedIn: ["real-slam", "sim", "landing"] }, // source: data.ts + resume
       { name: "Fast DDS", usedIn: ["real-slam"] }, // source: data.ts + resume
       { name: "RViz", usedIn: ["real-slam", "sim"] }, // source: data.ts + resume

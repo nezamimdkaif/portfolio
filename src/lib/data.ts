@@ -22,6 +22,8 @@ export const stats = [
 ];
 
 export const news: { date: string; text: string; href?: string }[] = [
+  { date: "Dec 2026", text: "The drone's SLAM stack now starts by itself at boot (one ROS 2 launch file run by systemd), and a wireless ground station shows the live map, LiDAR scan, drone model and telemetry over WebSocket." },
+  { date: "Dec 2026", text: "Started the AirMouse mission simulation: ArduPilot SITL flying on an external position source instead of GPS, and a Python generator for competition-style mazes in Gazebo." },
   { date: "Nov 2026", text: "Built the first real 2D LiDAR map on the drone: Cartographer on a Raspberry Pi 4 with Pixhawk 6C IMU over MAVROS." },
   { date: "Nov 2026", text: "Built a Drone SLAM Simulator to practise mapping before the real drone, with a 24-page manual.", href: "/docs/drone-slam-simulator-manual.pdf" },
   { date: "Nov 2026", text: "Found that loop closure made SLAM worse in a repetitive maze: 0.10 m vs 0.42 m mean error over 3 runs each." },
@@ -52,6 +54,7 @@ export const experience: Experience[] = [
       "Researched and selected the full AirMouse stack myself from datasheets: autopilot and firmware (Pixhawk 6C, ArduPilot), companion computer (Jetson Orin Nano), sensors (2D LiDAR, optical flow, rangefinder) and motors.",
       "Building the GPS-denied indoor mapping pipeline with ROS 2 and Google Cartographer 2D LiDAR SLAM.",
       "Integrated an RPLIDAR A2M12 and a Pixhawk 6C on a Raspberry Pi 4 (Ubuntu, ROS 2 Humble); streamed flight-controller IMU data at 50 Hz over MAVLink (MAVROS, UART 921600 baud).",
+      "Packaged the onboard SLAM stack as one ROS 2 launch file started at boot by systemd, and built a wireless ground station (foxglove_bridge over WebSocket to Lichtblick) with the live map, LiDAR scan, a URDF drone model and MAVLink telemetry.",
       "Fixed drone-to-laptop ROS 2 communication over WiFi, where DDS multicast discovery was blocked, with Fast DDS unicast peers; live scans in RViz at about 12 Hz.",
       "Built a Gazebo maze simulation with Python test tools that fly a fixed route and score SLAM against ground truth.",
       "Found that loop closure raised mean position error from 0.10 m to 0.42 m (3 runs each) in a repetitive maze; now testing ways to reject false matches.",
@@ -180,20 +183,41 @@ export const projects: Project[] = [
   {
     id: "real-slam",
     title: "AirMouse: LiDAR mapping on the real drone",
-    kicker: "In progress · Nov 2026",
+    kicker: "In progress · Nov–Dec 2026",
     summary:
       "First real 2D map from the drone's own sensors: a room and corridor mapped by carrying the drone by hand, with Cartographer running on the onboard Raspberry Pi 4.",
     points: [
       "RPLIDAR A2M12 on USB, Pixhawk 6C IMU over TELEM2 UART via MAVROS at 50 Hz.",
       "Cartographer 2D runs on the Pi; map and TF viewed live on a laptop in RViz.",
       "Solved WiFi DDS discovery with Fast DDS unicast peers between ROS 2 Humble and Jazzy.",
+      "Whole stack in one ROS 2 launch file that starts at boot (systemd). The launch order turns on the IMU stream before Cartographer starts, which removed a startup crash.",
+      "Wireless ground station: foxglove_bridge streams the map, LiDAR scan, URDF drone model and MAVLink telemetry over WebSocket to Lichtblick, which opens already connected with one SSH command.",
     ],
-    tags: ["ROS 2 Humble", "Cartographer", "MAVROS", "RPLIDAR", "Raspberry Pi 4"],
+    tags: ["ROS 2 Humble", "Cartographer", "MAVROS", "RPLIDAR", "Raspberry Pi 4", "foxglove_bridge", "systemd"],
     media: [
       { kind: "image", src: "/img/airmouse-studio.jpg", alt: "The AirMouse drone", caption: "AirMouse" },
       { kind: "video", src: "/video/real-map-building.mp4", alt: "RViz view of the map being built on the real drone", caption: "Map building live in RViz (8x speed)" },
       { kind: "image", src: "/img/real-map-final.jpg", alt: "Final 2D occupancy map of a room and corridor", caption: "Final map: room and corridor" },
       { kind: "image", src: "/img/real-map-top.jpg", alt: "Final map seen from above", caption: "Final map from above" },
+      { kind: "image", src: "/img/real-gcs-lichtblick.jpg", alt: "Lichtblick ground station showing the live map, LiDAR scan and drone model", caption: "Wireless ground station: live map, LiDAR scan and drone model" },
+    ],
+    links: [],
+  },
+  {
+    id: "airmouse-sim",
+    title: "AirMouse: mission simulation",
+    kicker: "In progress · Dec 2026",
+    summary:
+      "Simulation of the NIDAR AirMouse mission, built to match the real drone and the competition arena, so the flight code can be tested before the real flights.",
+    points: [
+      "ArduPilot SITL (ArduCopter 4.7.3) flying with GPS off: EKF3 takes its position from an external vision source, the same path the LiDAR SLAM pose will use on the real drone.",
+      "Python maze generator: a seed gives a repeatable 15 x 15 m maze with 1 m corridors, 2 x 2 m rooms and 6 survivor targets, written as a Gazebo world plus a ground-truth file.",
+      "Gazebo Harmonic drone model with a 2D LiDAR and a front camera set to the real sensors' specs.",
+    ],
+    tags: ["ArduPilot SITL", "EKF3", "Gazebo Harmonic", "Python", "MAVProxy"],
+    media: [
+      { kind: "image", src: "/img/airmouse-sim-maze.jpg", alt: "Generated 15 x 15 m maze in Gazebo", caption: "Generated maze in Gazebo Harmonic" },
+      { kind: "image", src: "/img/airmouse-sitl-no-gps.jpg", alt: "Altitude and track plots of a SITL flight without GPS", caption: "SITL flight without GPS: take-off to 5 m, 10 m square, land" },
     ],
     links: [],
   },
