@@ -201,7 +201,7 @@ export const projects: Project[] = [
       { kind: "image", src: "/img/real-map-top.jpg", alt: "Final map seen from above", caption: "Final map from above" },
       { kind: "image", src: "/img/real-gcs-lichtblick.jpg", alt: "Lichtblick ground station showing the live map, LiDAR scan and drone model", caption: "Wireless ground station: live map, LiDAR scan and drone model" },
     ],
-    links: [],
+    links: [{ label: "Setup guide (PDF)", href: "/docs/airmouse-real-slam-setup-guide.pdf" }],
   },
   {
     id: "airmouse-sim",
@@ -287,6 +287,19 @@ export const docs: Doc[] = [
       "Expected real-world challenges and future work",
     ],
     href: "/docs/internship-report-uav-flight-logs-vision-landing.pdf",
+  },
+  {
+    title: "AirMouse Real-Drone LiDAR SLAM: Setup Guide",
+    type: "Technical documentation",
+    meta: "29 pages · LaTeX, real screenshots",
+    date: "Nov - Dec 2026",
+    inside: [
+      "Raspberry Pi 4 + RPLIDAR A2M12 + Pixhawk 6C IMU over MAVROS, step by step",
+      "Cartographer 2D config and every parameter",
+      "One launch file, start at boot with systemd, wireless ground station",
+      "Problems found on the real hardware and their fixes",
+    ],
+    href: "/docs/airmouse-real-slam-setup-guide.pdf",
   },
   {
     title: "Drone SLAM Simulator: User and Technical Manual",
