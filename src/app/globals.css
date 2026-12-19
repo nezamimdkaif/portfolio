@@ -1,0 +1,99 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --nav-h: 60px;
+  --gutter: clamp(18px, 4vw, 48px);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html { scroll-padding-top: calc(var(--nav-h) + 8px); }
+html:not(.lenis) { scroll-behavior: smooth; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+html, body { overflow-x: clip; }
+
+body {
+  background-color: #fff8ec;
+  color: #34405f;
+  /* faint engineering grid */
+  background-image:
+    linear-gradient(rgba(19, 32, 74, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(19, 32, 74, 0.045) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+::selection { background: #ffb627; color: #13204a; }
+
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-[1240px];
+    padding-left: var(--gutter);
+    padding-right: var(--gutter);
+  }
+  .tag {
+    @apply inline-flex items-center rounded-full border border-ink/15 bg-white px-2.5 py-0.5 text-[12.5px] font-medium text-ink-body;
+  }
+  .label {
+    @apply text-[12px] font-semibold uppercase tracking-[0.06em] text-ink-mute;
+  }
+  .h-sec {
+    @apply font-display text-[clamp(28px,3.6vw,44px)] font-bold leading-[1.1] tracking-[-0.015em] text-ink;
+  }
+  .btn {
+    @apply inline-flex items-center gap-2 rounded-full border-2 border-ink bg-white px-4 py-2 text-[14px] font-semibold text-ink shadow-popsm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-pop;
+  }
+  .btn-sun { @apply bg-sun; }
+  .ulink {
+    background: linear-gradient(currentColor, currentColor) left bottom / 100% 1.5px no-repeat;
+    padding-bottom: 1px;
+    transition: background-size 0.4s var(--ease-out);
+  }
+  .ulink:hover { background-size: 0 1.5px; background-position: right bottom; }
+}
+
+/* reveal on enter: .is-in is added by ScrollRuntime */
+.rv-fade {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
+  transition-delay: var(--d, 0ms);
+}
+.rv-fade.is-in { opacity: 1; transform: none; }
+
+/* space scene motion */
+@keyframes float { 0%, 100% { transform: translateY(0) } 50% { transform: translateY(-8px) } }
+@keyframes hover-drone { 0%, 100% { transform: translate(0, 0) rotate(-3deg) } 50% { transform: translate(6px, -10px) rotate(3deg) } }
+@keyframes spin-prop { from { transform: scaleX(1) } 50% { transform: scaleX(0.25) } to { transform: scaleX(1) } }
+@keyframes twinkle { 0%, 100% { opacity: 0.25 } 50% { opacity: 1 } }
+@keyframes blink { 0%, 80%, 100% { opacity: 0.2 } 85% { opacity: 1 } }
+@keyframes orbit { to { transform: rotate(360deg) } }
+@keyframes wave { 0%, 60%, 100% { transform: rotate(0) } 20% { transform: rotate(-16deg) } 40% { transform: rotate(10deg) } }
+.anim-float { animation: float 5s ease-in-out infinite; }
+.anim-drone { animation: hover-drone 3.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.anim-prop { animation: spin-prop 0.18s linear infinite; transform-box: fill-box; transform-origin: center; }
+.anim-twinkle { animation: twinkle 3s ease-in-out infinite; }
+.anim-blink { animation: blink 1.6s linear infinite; }
+.anim-orbit { animation: orbit 40s linear infinite; transform-box: view-box; }
+.anim-wave { animation: wave 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: 20% 90%; }
+
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid #e5482f; outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html:not(.lenis) { scroll-behavior: auto; }
+  .rv-fade { transform: none !important; opacity: 1 !important; transition: none !important; }
+  .anim-float, .anim-drone, .anim-prop, .anim-twinkle, .anim-blink, .anim-orbit, .anim-wave { animation: none !important; }
+}
+
+/* rover drives a little, wheels turn; LiDAR scan rings expand */
+@keyframes rover { 0%, 100% { transform: translateX(0) } 50% { transform: translateX(18%) } }
+@keyframes wheel { to { transform: rotate(360deg) } }
+@keyframes scan { from { transform: translateX(-50%) scale(0.3); opacity: 0.9 } to { transform: translateX(-50%) scale(2.2); opacity: 0 } }
+.anim-rover { animation: rover 9s ease-in-out infinite; }
+.anim-wheel { animation: wheel 1.6s linear infinite; transform-box: fill-box; transform-origin: center; }
+.anim-scan { animation: scan 2.4s ease-out infinite; transform-origin: center; }
+@media (prefers-reduced-motion: reduce) {
+  .anim-rover, .anim-wheel, .anim-scan { animation: none !important; }
+}
