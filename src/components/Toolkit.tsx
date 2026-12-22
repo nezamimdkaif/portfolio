@@ -7,9 +7,9 @@ const C = ["#FFB627", "#2CCFA8", "#4EB4FF", "#FF8FB3", "#FF6B4A", "#FFE3A3"];
 const USED: Record<string, string> = {
   "UAV systems": "Multirotor builds, VTOL, flight-log analysis",
   "Testing and analysis": "Flight-log analysis, precision landing, eYRC",
-  "Embedded and interfaces": "Flight-control firmware, IRoC-U ground station",
+  "Embedded and interfaces": "IRoC-U ground station",
   Software: "Drone SLAM Simulator, precision landing, eYRC",
-  Tools: "Internship report, simulator manual, firmware builds",
+  Tools: "Internship report, simulator manual",
 };
 
 export default function Toolkit() {

@@ -45,15 +45,6 @@ export const projectMeta: Record<string, ProjectMeta> = {
       { k: "Tested", v: "Gazebo simulation only" }, // source: data.ts
     ],
   },
-  firmware: {
-    domain: "Embedded",
-    status: "SITL-tested",
-    specs: [
-      { k: "Boards", v: "STM32F411 (MPU6050, BMP388); Pixhawk 2.4.8" },
-      { k: "Tests", v: "SITL 11/11, regression gate 12/12" },
-      { k: "Hardware", v: "Not flown yet; bring-up next" },
-    ],
-  },
   sim: {
     domain: "Simulation", // source: data.ts
     status: "Practice project", // source: data.ts
@@ -168,7 +159,6 @@ export const strip: string[] = [
 export const cardOrder: { id: string; featured?: boolean; result: string; color: string }[] = [
   { id: "logs", featured: true, result: "Crash root-caused: roll 47°, pitch −38°, vibration ~42 vs ≤21 m/s² baseline", color: "#FF6B4A" },
   { id: "builds", featured: true, result: "Quad, hexa, octa, 5-inch and micro FPV built, set up and field-tested", color: "#FFB627" },
-  { id: "firmware", featured: true, result: "Flight-control firmware in C ported to STM32; SITL passed 11/11 checks", color: "#FFB627" },
   { id: "vtol", featured: true, result: "Hybrid VTOL built from scratch in a 3-member team and flight-tested", color: "#4EB4FF" },
   { id: "sim", result: "Loop closure raised mean error 0.10 → 0.42 m (3 runs each)", color: "#FF8FB3" },
   { id: "landing", result: "Nested ArUco markers for 0.2–15 m; tested in Gazebo only", color: "#4EB4FF" },

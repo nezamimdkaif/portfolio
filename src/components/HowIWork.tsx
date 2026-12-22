@@ -18,7 +18,7 @@ const STEPS = [
   {
     t: "Build and test",
     d: "Simulation first, then the real hardware, in small pass/fail steps.",
-    proof: "Multirotors, FPV drones and a VTOL built and flown; firmware tested in simulation first.",
+    proof: "Multirotors, FPV drones and a VTOL built and flown; precision landing tested in Gazebo.",
     c: "#4EB4FF",
   },
   {
@@ -74,7 +74,7 @@ export default function HowIWork() {
           ))}
         </ol>
         <p className="mt-3 text-[13.5px] text-ink-soft">
-          This is how I picked up flight controllers, LiDAR SLAM, embedded firmware and ROS 2 networking on the job.
+          This is how I picked up flight controllers, LiDAR SLAM and ROS 2 networking on the job.
         </p>
       </div>
     </section>

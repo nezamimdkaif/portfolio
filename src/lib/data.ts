@@ -4,7 +4,7 @@ export const profile = {
   name: "Md Kaif Nezami",
   tagline: "Drones · Robotics · Software",
   intro:
-    "Third-year ECE student at BIT Sindri and Research Project Intern at the Drone Electronics Laboratory, IIT (ISM) Dhanbad. I build and fly multirotors and a fixed-wing VTOL, find crash causes in flight logs, and port and test flight-control firmware in C on STM32 boards.",
+    "Third-year ECE student at BIT Sindri and Research Project Intern at the Drone Electronics Laboratory, IIT (ISM) Dhanbad. I build and fly multirotors and a fixed-wing VTOL, and find crash causes in flight logs.",
   location: "Dhanbad, India",
   email: "mdkaif.ece24@bitsindri.ac.in",
   github: "https://github.com/nezamimdkaif",
@@ -176,26 +176,6 @@ export const projects: Project[] = [
     links: [{ label: "Slides (PDF)", href: "/docs/internship-presentation.pdf" }],
   },
   {
-    id: "firmware",
-    title: "Flight-control firmware on STM32",
-    kicker: "Embedded C · In progress · Dec 2026",
-    summary:
-      "Porting an RTOS-based quadcopter flight-control firmware, written in C, to new boards, and testing it on the PC before any hardware flight.",
-    points: [
-      "STM32F411 port with an MPU6050 IMU (I2C) and a BMP388 barometer (SPI); FlySky iBUS RC input and DShot motor output for the manual-flight build.",
-      "Tested on the PC first: quadcopter SITL passed 11/11 checks (take-off, waypoint, return-to-launch, landing, tilt under 35°); a regression gate passed 12/12.",
-      "Control-stack fixes tracked one by one and checked with host tests (29/29 fix tests, 17/17 control-task tests) and a quadrotor simulation: the old gains diverged, the new ones did not.",
-      "Pixhawk 2.4.8 (STM32F427) port aiming at manual RC flight with self-levelling, with a bootloader-compatible build that flashes over USB like ArduPilot or PX4.",
-      "Not flown on hardware yet: bring-up comes next, in small pass/fail steps.",
-    ],
-    tags: ["Embedded C", "STM32", "RTOS", "SITL", "DShot", "iBUS", "CMake"],
-    media: [
-      { kind: "image", src: "/img/fw-sim-old-vs-new.jpg", fit: "contain", alt: "Host simulation plots: tilt and path with old and new rate gains", caption: "Host simulation: old gains diverge, new gains hold" },
-      { kind: "image", src: "/img/fw-sim-tracking.jpg", fit: "contain", alt: "Closed-loop host simulation: position, altitude and yaw tracking with the new gains", caption: "Closed-loop simulation with the new gains" },
-    ],
-    links: [],
-  },
-  {
     id: "sim",
     title: "Drone SLAM Simulator",
     kicker: "Simulation · Practice project",
@@ -322,7 +302,7 @@ export const docs: Doc[] = [
 export const skills: { area: string; items: string[] }[] = [
   { area: "UAV systems", items: ["ArduPilot", "PX4", "Pixhawk 6C", "Cube Orange", "MAVLink", "MAVROS", "Mission Planner", "QGroundControl", "Herelink", "SIYI gimbal", "DJI Tello", "Propulsion sizing"] },
   { area: "Testing and analysis", items: ["Flight testing", "DataFlash log analysis", "MAVExplorer", "Root cause analysis", "Gazebo", "PX4 SITL", "ArduPilot SITL"] },
-  { area: "Embedded and interfaces", items: ["Embedded C", "STM32 (F411, F427)", "UART", "I2C", "SBUS", "CAN", "Raspberry Pi 4 / 5", "Jetson Orin Nano", "RPLIDAR", "Optical flow", "Rangefinder"] },
+  { area: "Embedded and interfaces", items: ["UART", "I2C", "SBUS", "CAN", "Raspberry Pi 4 / 5", "Jetson Orin Nano", "RPLIDAR", "Optical flow", "Rangefinder"] },
   { area: "Software", items: ["Python (primary)", "C++ (basic)", "Bash", "ROS 2 Humble / Jazzy", "Cartographer SLAM", "OpenCV", "Fast DDS"] },
   { area: "Tools", items: ["Linux (Ubuntu)", "systemd", "Git", "Docker", "NumPy", "Matplotlib", "FDM 3D printing", "LaTeX"] },
 ];
